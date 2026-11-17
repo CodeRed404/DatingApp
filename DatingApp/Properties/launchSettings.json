@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "DatingApp (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "DatingApp (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
