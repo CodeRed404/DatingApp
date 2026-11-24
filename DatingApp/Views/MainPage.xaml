@@ -17,7 +17,11 @@
     -->
     <Grid VerticalAlignment="Stretch">
         <!-- Left main navigation -->
-        <NavigationView PaneDisplayMode="Left" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" VerticalAlignment="Stretch">
+        <NavigationView
+            PaneDisplayMode="Left"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="False"
+        >
             <!-- Top left buttons -->
             <NavigationView.MenuItems>
                 <NavigationViewItem Content="Home">
@@ -54,7 +58,8 @@
                 </NavigationViewItem>
             </NavigationView.FooterMenuItems>
 
-            <Frame/>
+            <!-- Page ..content? -->
+            <Frame x:Name="MainFrame"/>
         </NavigationView>
     </Grid>
 </Page>

@@ -5,8 +5,20 @@
     <None Update="App.xaml">
       <SubType>Designer</SubType>
     </None>
+    <Page Update="Views\ProfileFragment.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Views\DatesFragment.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Views\MessagesFragment.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <None Update="Package.appxmanifest">
       <SubType>Designer</SubType>
     </None>
+    <Page Update="Views\HomeFragment.xaml">
+      <SubType>Designer</SubType>
+    </Page>
   </ItemGroup>
 </Project>
