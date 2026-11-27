@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="DatingApp.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:DatingApp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid x:Name="MainGrid" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <!--<Grid.RowDefinitions>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="8*"/>
+        </Grid.RowDefinitions>-->
+
+        <!-- Left main navigation -->
+        <NavigationView
+            x:Name="MainNavBar"
+            Grid.Row="1"
+            HorizontalAlignment="Left"
+            PaneDisplayMode="Left"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="False"
+            IsPaneToggleButtonVisible="False"
+            ItemInvoked="NavBar_ItemInvoked"
+            
+            RelativePanel.Below="TopBarPanel"
+        >
+
+            <NavigationView.PaneHeader>
+                <Image
+                    Source="/Assets/AppIcon.ico"
+                    Stretch="Uniform"
+                    Height="64"
+                    Width="64"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                />
+            </NavigationView.PaneHeader>
+
+            <!-- Top left buttons -->
+            <NavigationView.MenuItems>
+                <NavigationViewItem Tag="DatingApp.Views.HomeFragment" Content="Home">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="/Assets/Ui/Icons/Home.svg"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem Tag="DatingApp.Views.MessagesFragment" Content="Nachrichten">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="/Assets/Ui/Icons/Messages.svg"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem Tag="DatingApp.Views.DatesFragment" Content="Dates">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="/Assets/Ui/Icons/Dates.svg"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem Tag="DatingApp.Views.ProfileFragment" Content="Profil">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="/Assets/Ui/Icons/Profile.svg"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+
+            <!-- Bottom left buttons-->
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem Tag="DatingApp.Views.SettingsFragment" Content="Einstellungen">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="/Assets/Ui/Icons/Settings.svg"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
+
+            <!-- Page ..content? -->
+            <Frame x:Name="MainFrame"/>
+        </NavigationView>
+    </Grid>
+
+
+    <!--<Grid VerticalAlignment="Stretch">
+        <Grid HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Image Stretch="Uniform" Source="/Assets/AppIcon.ico" />
+
+        </Grid>
+    <Grid/>-->
+
+</Page>

@@ -18,10 +18,19 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TitleBar x:Name="AppTitleBar" Title="DatingApp">
+        <TitleBar x:Name="AppTitleBar" Title="Dating App Sheikho, Tim, Markus"
+                  IsPaneToggleButtonVisible="True"
+                  PaneToggleRequested="TitBar_PaneToggle">
+
             <TitleBar.IconSource>
                 <ImageIconSource ImageSource="Assets/AppIcon.ico" />
             </TitleBar.IconSource>
+            
+            <AutoSuggestBox
+                x:Name="GlobSearchBox"
+                PlaceholderText="Suchen"
+                QueryIcon="Find"
+                QuerySubmitted="GlobSearchBox_QuerySubmit"/>
         </TitleBar>
 
         <!--
