@@ -5,6 +5,9 @@
     <None Update="App.xaml">
       <SubType>Designer</SubType>
     </None>
+    <Page Update="Views\SettingsFragment.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Views\ProfileFragment.xaml">
       <SubType>Designer</SubType>
     </Page>

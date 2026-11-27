@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/ -->
 <Page
     x:Class="DatingApp.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -9,40 +8,58 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <!--
-        This is the main content area of your application.
-        Add your UI elements here — for example, controls, layouts, and data-bound views.
-        Use 'dotnet new winui-page' to create additional pages and navigate to them via
-        the Frame in MainWindow (RootFrame).
-    -->
-    <Grid VerticalAlignment="Stretch">
+    <Grid x:Name="MainGrid" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <!--<Grid.RowDefinitions>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="8*"/>
+        </Grid.RowDefinitions>-->
+
         <!-- Left main navigation -->
         <NavigationView
+            x:Name="MainNavBar"
+            Grid.Row="1"
+            HorizontalAlignment="Left"
             PaneDisplayMode="Left"
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="False"
+            IsPaneToggleButtonVisible="False"
+            ItemInvoked="NavBar_ItemInvoked"
+            
+            RelativePanel.Below="TopBarPanel"
         >
+
+            <NavigationView.PaneHeader>
+                <Image
+                    Source="/Assets/AppIcon.ico"
+                    Stretch="Uniform"
+                    Height="64"
+                    Width="64"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                />
+            </NavigationView.PaneHeader>
+
             <!-- Top left buttons -->
             <NavigationView.MenuItems>
-                <NavigationViewItem Content="Home">
+                <NavigationViewItem Tag="DatingApp.Views.HomeFragment" Content="Home">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="/Assets/Ui/Icons/Home.svg"/>
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
-                <NavigationViewItem Content="Nachrichten">
+                <NavigationViewItem Tag="DatingApp.Views.MessagesFragment" Content="Nachrichten">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="/Assets/Ui/Icons/Messages.svg"/>
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
-                <NavigationViewItem Content="Dates">
+                <NavigationViewItem Tag="DatingApp.Views.DatesFragment" Content="Dates">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="/Assets/Ui/Icons/Dates.svg"/>
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
-                <NavigationViewItem Content="Profil">
+                <NavigationViewItem Tag="DatingApp.Views.ProfileFragment" Content="Profil">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="/Assets/Ui/Icons/Profile.svg"/>
                     </NavigationViewItem.Icon>
@@ -51,7 +68,7 @@
 
             <!-- Bottom left buttons-->
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem Content="Einstellungen">
+                <NavigationViewItem Tag="DatingApp.Views.SettingsFragment" Content="Einstellungen">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="/Assets/Ui/Icons/Settings.svg"/>
                     </NavigationViewItem.Icon>
@@ -62,4 +79,21 @@
             <Frame x:Name="MainFrame"/>
         </NavigationView>
     </Grid>
+
+
+    <!--<Grid VerticalAlignment="Stretch">
+        <Grid HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Image Stretch="Uniform" Source="/Assets/AppIcon.ico" />
+
+        </Grid>
+    <Grid/>-->
+
 </Page>
