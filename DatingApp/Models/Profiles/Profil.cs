@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using DatingApp.Models.Auth;
+using System.Net.Http;
 
 namespace DatingApp.Models.Profiles
 {
@@ -70,6 +71,37 @@ namespace DatingApp.Models.Profiles
             COUNT
         }
 
+        internal enum MUSIC_GENRE
+        {
+            POP,
+            HIP_HOP,
+            ROCK,
+            ELECTRONIC,
+            COUNTRY,
+            INDIE,
+            METAL,
+            JAZZ,
+            FUNK,
+            SOUL,
+            CLASSICAL,
+            FOLK,
+            PUNK,
+            ALTERNATIVE,
+            HOUSE,
+            TECHNO,
+            DISCO,
+            PSYCHEDELIC,
+            TRAP,
+            HARD_ROCK,
+            NEW_WAVE,
+            DEATH_METAL,
+            SPEED_METAL,
+            DARK_WAVE,
+            NOISE,
+            SOUTHERN_ROCK,
+            COUNT
+        }
+
         internal Str m_username { get; private set; } = Str.Empty;
         internal Str m_firstname { get; private set; } = Str.Empty;
         internal Str m_lastname { get; private set; } = Str.Empty;
@@ -77,11 +109,50 @@ namespace DatingApp.Models.Profiles
         internal Str m_favoriteColor { get; private set; } = Str.Empty;
         internal List<INTEREST> m_interests { get; private set; } = new();
         internal List<HOBBY> m_hobbies { get; private set; } = new();
-        internal float m_humor { get; private set; } = 0.0f;
+        internal List<MUSIC_GENRE> m_musicTaste { get; private set; } = new();
+        internal float m_humor
+        {
+            get;
+            private set
+            {
+                m_humor = setBetween(value);
+            }
+        } = 0.0f;
         internal bool m_isSmoker { get; private set; } = false;
-        internal float m_smokingHate { get; private set; } = 0.0f;
+        internal float m_smokingHate
+        {
+            get;
+            private set
+            {
+                m_smokingHate = setBetween(value);
+            }
+        } = 0.0f;
         internal bool m_hasPets { get; private set; } = false;
-        internal float m_petsHate { get; private set; } = 0.0f;
+        internal float m_petsHate
+        {
+            get;
+            private set
+            {
+                m_petsHate = setBetween(value);
+            }
+        } = 0.0f;
+        internal float m_sporty
+        {
+            get;
+            private set
+            {
+                m_sporty = setBetween(value);
+            }
+        } = 0.0f;
+        internal float m_partner_sporty_wish
+        {
+            get;
+            private set
+            {
+                m_partner_sporty_wish = setBetween(value);
+            }
+        } = 0.0f;
+        internal bool m_partner_sporty_not_matters { get; private set; } = false;
 
         private bool m_isRegistred = false;
         private Str m_email = Str.Empty;
@@ -137,41 +208,48 @@ namespace DatingApp.Models.Profiles
 
             m_interests.Add(interest);
         }
+
+        internal void AddMusicGenre(MUSIC_GENRE musicGenre)
+        {
+            if (m_musicTaste.Contains(musicGenre))
+                return;
+
+            m_musicTaste.Add(musicGenre);
+        }
         #endregion
 
         #region STATIC
         #region MATCH_SYSTEM
-        internal static float Match(Profil profil_1, Profil profil_2)
+        internal static float Match(Profil p1, Profil p2)
         {
             float match_percentage = 0.0f;
 
             // Wohnort erstmal lassen
 
             // Age
-            match_percentage += MATCH_CRITERIA_AGE * GetPartnerAgeMatch(profil_1.m_age, profil_2.m_age);
+            match_percentage += MATCH_CRITERIA_AGE * GetPartnerAgeMatch(p1.m_age, p2.m_age);
 
             // Smoking
-            match_percentage += MATCH_CRITERIA_SMOKING * GetPartnerSmokingMatch(profil_1.m_isSmoker, profil_1.m_smokingHate, profil_2.m_isSmoker, profil_2.m_smokingHate);
+            match_percentage += MATCH_CRITERIA_SMOKING * GetPartnerSmokingMatch(p1.m_isSmoker, p1.m_smokingHate, p2.m_isSmoker, p2.m_smokingHate);
 
             // Place of residence distance
 
             // Humor
-            match_percentage += MATCH_CRITERIA_HUMOR * GetPartnerHumorMatch(profil_1.m_humor, profil_2.m_humor);
+            match_percentage += MATCH_CRITERIA_HUMOR * GetPartnerHumorMatch(p1.m_humor, p2.m_humor);
 
             // Interests
-            match_percentage += MATCH_CRITERIA_INTERESTS * GetPartnerInterestsMatch(profil_1.m_interests, profil_2.m_interests);
+            match_percentage += MATCH_CRITERIA_INTERESTS * GetPartnerInterestsMatch(p1.m_interests, p2.m_interests);
 
             // Pets
-            match_percentage += MATCH_CRITERIA_PETS * GetPartnerPetsMatch(profil_1.m_hasPets, profil_1.m_petsHate, profil_2.m_hasPets, profil_2.m_petsHate);
+            match_percentage += MATCH_CRITERIA_PETS * GetPartnerPetsMatch(p1.m_hasPets, p1.m_petsHate, p2.m_hasPets, p2.m_petsHate);
 
             // Sport
+            match_percentage += MATCH_CRITERIA_SPORT * GetPartnerSportsMatch(p1.m_sporty, p1.m_partner_sporty_wish, p1.m_partner_sporty_not_matters, p2.m_sporty, p2.m_partner_sporty_wish, p2.m_partner_sporty_not_matters);
 
             // Music taste
+            match_percentage += MATCH_CRITERIA_MUSIC_TASTE * GetPartnerMusicTasteMatch(p1.m_musicTaste, p2.m_musicTaste);
 
-
-
-
-            return match_percentage;
+            return setBetween(match_percentage);
         }
 
         // AGE ------------------------------------------------------------------------------------------------------------------
@@ -210,13 +288,7 @@ namespace DatingApp.Models.Profiles
 
             ageMatch = 1.0f - (ageDifference / ((minPartnerAgeOfOldest + maxPartnerAgeOfOldest) / 2.0f / 2.0f));
 
-            // Sicherheit
-            if (ageMatch < 0.0f)
-                ageMatch = 0.0f;
-            else if (ageMatch > 1.0f)
-                ageMatch = 1.0f;
-
-            return ageMatch;
+            return setBetween(ageMatch);
         }
 
         // SMOKING --------------------------------------------------------------------------------------------------------------
@@ -230,13 +302,20 @@ namespace DatingApp.Models.Profiles
             else if ((p1_isSmoking || p2_isSmoking) && (p1_smokingHate == 1.0f || p2_smokingHate == 1.0f))
                 return 0.0f;
 
-            // Berechnung
             smokingMatch = 1.0f - (p1_isSmoking ? p2_smokingHate : p1_smokingHate);
+
+            smokingMatch = setBetween(smokingMatch);
 
             return smokingMatch;
         }
 
         // PLACE OF RESIDENCE DISTANCE ------------------------------------------------------------------------------------------
+        private static float GetPartnerAdressMatch()
+        {
+            float adressMatch = 0.0f;
+
+            return setBetween(adressMatch);
+        }
 
         // HUMOR ----------------------------------------------------------------------------------------------------------------
         private static float GetPartnerHumorMatch(float p1_humor, float p2_humor)
@@ -258,7 +337,7 @@ namespace DatingApp.Models.Profiles
 
             humorMatch = 1.0f - (humorMax - humorMin);
 
-            return humorMatch;
+            return setBetween(humorMatch);
         }
 
         // INTERESTS ------------------------------------------------------------------------------------------------------------
@@ -266,18 +345,19 @@ namespace DatingApp.Models.Profiles
         {
             float interestsMatch = 0.0f;
 
-            uint sameInterests = 0;
+            uint sameInterestsCounter = 0;
 
-            foreach (INTEREST i_p1 in p1_interests)
+            List<INTEREST> checkedInterests = new();
+
+            foreach (INTEREST i in p1_interests)
             {
-                foreach (INTEREST i_p2 in p2_interests)
-                {
-                    if (i_p1 == i_p2)
-                    {
-                        sameInterests++;
-                        break;
-                    }
-                }
+                if (checkedInterests.Contains(i))
+                    continue;
+
+                if (p2_interests.Contains(i))
+                    sameInterestsCounter++;
+
+                checkedInterests.Add(i);
             }
 
             // person_x_interest_count
@@ -286,9 +366,9 @@ namespace DatingApp.Models.Profiles
 
             uint smallestInterestsCount = (p1_i_count <= p2_i_count ? p1_i_count : p2_i_count);
 
-            interestsMatch = (float)sameInterests / (float)smallestInterestsCount;
+            interestsMatch = (float)sameInterestsCounter / (float)smallestInterestsCount;
 
-            return interestsMatch;
+            return setBetween(interestsMatch);
         }
 
         // PETS -----------------------------------------------------------------------------------------------------------------
@@ -296,16 +376,104 @@ namespace DatingApp.Models.Profiles
         {
             float petsMatch = 0.0f;
 
-            // calculate
+            if (p1_hasPets == p2_hasPets || (p1_petsHate == 0.0f || p2_petsHate == 0.0f))
+                return 1.0f;
+            else if ((p1_hasPets || p2_hasPets) && (p1_petsHate == 1.0f || p1_petsHate == 1.0f))
+                return 0.0f;
 
-            return petsMatch;
+            petsMatch = 1.0f - (p1_hasPets ? p2_petsHate : p1_petsHate);
+
+            return setBetween(petsMatch);
         }
 
         // SPORT ----------------------------------------------------------------------------------------------------------------
+        private static float GetPartnerSportsMatch(float p1_sporty, float p1_partner_sporty_wish, bool p1_partner_sporty_not_matters, float p2_sporty, float p2_partner_sporty_wish, bool p2_partner_sporty_not_matters)
+        {
+            float sportsMatch = 0.0f;
+
+            if (p1_partner_sporty_not_matters && p2_partner_sporty_not_matters)
+                return 1.0f;
+
+            float sportyDifference = p1_sporty >= p2_sporty ? p1_sporty - p2_sporty : p2_sporty - p1_sporty;
+
+            sportsMatch = 1.0f - sportyDifference;
+
+            return setBetween(sportsMatch);
+        }
+
         // MUSIC TASTE ----------------------------------------------------------------------------------------------------------
+        private static float GetPartnerMusicTasteMatch(List<MUSIC_GENRE> p1_musicTaste, List<MUSIC_GENRE> p2_musicTaste)
+        {
+            float musicTasteMatch = 0.0f;
+
+            uint sameMusicTastesCounter = 0;
+
+            List<MUSIC_GENRE> checkedMusicTastes = new();
+
+            foreach (MUSIC_GENRE mG in p1_musicTaste)
+            {
+                if (checkedMusicTastes.Contains(mG))
+                    continue;
+
+                if (p2_musicTaste.Contains(mG))
+                    sameMusicTastesCounter++;
+
+                checkedMusicTastes.Add(mG);
+            }
+
+            // person_x_musicTaste_count
+            uint p1_mT_count = (uint)p1_musicTaste.Count();
+            uint p2_mT_count = (uint)p2_musicTaste.Count();
+
+            uint smallestMusicTastesCount = (p1_mT_count <= p2_mT_count ? p1_mT_count : p2_mT_count);
+
+            musicTasteMatch = (float)sameMusicTastesCounter / (float)smallestMusicTastesCount;
+
+            return setBetween(musicTasteMatch);
+        }
+
         // HOBBIES --------------------------------------------------------------------------------------------------------------
+        private static float GetPartnerHobbiesMatch(List<HOBBY> p1_hobbies, List<HOBBY> p2_hobbies)
+        {
+            float hobbiesMatch = 0.0f;
+
+            uint sameHobbiesCounter = 0;
+
+            List<HOBBY> checkedHobbies = new();
+
+            foreach (HOBBY h in p1_hobbies)
+            {
+                if (checkedHobbies.Contains(h))
+                    continue;
+
+                if (p2_hobbies.Contains(h))
+                    sameHobbiesCounter++;
+
+                checkedHobbies.Add(h);
+            }
+
+            // person_x_hobby_count
+            uint p1_h_count = (uint)p1_hobbies.Count();
+            uint p2_h_count = (uint)p2_hobbies.Count();
+
+            uint smallestHobbiesCount = (p1_h_count <= p2_h_count ? p1_h_count : p2_h_count);
+
+            hobbiesMatch = (float)sameHobbiesCounter / (float)smallestHobbiesCount;
+
+            return setBetween(hobbiesMatch);
+        }
+
         // ----------------------------------------------------------------------------------------------------------------------
         #endregion
+        private static float setBetween(float value, float min = 0.0f, float max = 1.0f)
+        {
+            if (value < min)
+                return min;
+            else if (value > max)
+                return max;
+
+            return value;
+        }
         #endregion
     }
 }
