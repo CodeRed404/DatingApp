@@ -7,16 +7,16 @@ using UiEvents = DatingApp.Views.UiGlobals.Events;
 
 namespace DatingApp.Views
 {
-    internal class FragmentPage : Page
+    public class FragmentPage : Page
     {
-        private EventHandler<UiEvents> m_eventHandler;
+        private EventHandler<UiEvents>? m_eventHandler;
 
-        public void SetEventHandler(Func<object, UiEvents> handler)
+        public void SetEventHandler(EventHandler<UiEvents> handler)
         {
-            //m_eventHandler += handler;
+            m_eventHandler = handler;
         }
         
-        private void SendEvent(UiEvents uiEvent)
+        protected void SendEvent(UiEvents uiEvent)
         {
 
             m_eventHandler?.Invoke(this, uiEvent);

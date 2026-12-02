@@ -175,7 +175,7 @@ namespace DatingApp.Models.Profiles
 
         #region CONSTRUCTORS
         // AM BESTEN NEU MACHEN
-        internal Profil(Str username, Str firstname, Str lastname, Str favoriteColor, uInts hobbies) // Noch public params adden und eventuell bool dass alle einfach public sind
+        internal Profil(Str username, Str firstname, Str lastname, Str favoriteColor, List<HOBBY> hobbies) // Noch public params adden und eventuell bool dass alle einfach public sind
         {
             m_username = username;
             m_firstname = firstname;
@@ -189,7 +189,7 @@ namespace DatingApp.Models.Profiles
             m_publicProfil = null; // Noch public instanz erstellen mit public params
         }
 
-        internal Profil(Str username, Str firstname, Str lastname) : this(username, firstname, lastname, Str.Empty, new uInts()) { }
+        internal Profil(Str username, Str firstname, Str lastname) : this(username, firstname, lastname, Str.Empty, new()) { }
         #endregion
 
         #region FUNCTIONS

@@ -17,8 +17,8 @@
   <mp:PhoneIdentity PhoneProductId="85be4808-13cc-4109-9967-3022626ff268" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
-    <DisplayName>DatingApp</DisplayName>
-    <PublisherDisplayName>shexo</PublisherDisplayName>
+    <DisplayName>Fixie</DisplayName>
+    <PublisherDisplayName>Sheikho, Markus, Tim</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <uap10:PackageIntegrity>
       <uap10:Content Enforcement="on"/>
@@ -39,12 +39,13 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="DatingApp"
-        Description="DatingApp"
+        DisplayName="Fixie"
+        Description="Fixie DatingApp by Sheikho, Markus and Tim"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
-        Square44x44Logo="Assets\Square44x44Logo.png">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+        Square44x44Logo="Assets\FixieAppSymbol.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" >
+        </uap:DefaultTile >
         <uap:SplashScreen Image="Assets\SplashScreen.png" />
       </uap:VisualElements>
     </Application>
