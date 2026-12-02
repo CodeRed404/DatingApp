@@ -16,9 +16,8 @@ namespace DatingApp
             InitializeComponent();
             Interface.Init();
 
-            if (Application.Current is App app)
 
-            NavigateToPage(typeof(HomeFragment));
+            NavigateBarTo(typeof(HomeFragment));
         }
 
         private void NavBar_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs e)
@@ -31,16 +30,31 @@ namespace DatingApp
             }
         }
 
-        //private object Get
+        private void NavigateBarTo(Type page)
+        {
+            // I really hate this
+            foreach (NavigationViewItem item in MainNavBar.MenuItems)
+            {
+                if (Type.GetType(item.Tag.ToString()) == page)
+                {
+                    MainNavBar.SelectedItem = item;
+                    NavigateToPage(page);
+                }
+            }
+
+            foreach (NavigationViewItem item in MainNavBar.FooterMenuItems)
+            {
+                if (Type.GetType(item.Tag.ToString()) == page)
+                {
+                    MainNavBar.SelectedItem = item;
+                    NavigateToPage(page);
+                }
+            }
+        }
 
         // Whole string like "DatingApp.Views.HomeFragment"
-        private void NavigateToPage(/*string page*/ Type navPageType)
+        private void NavigateToPage(Type navPageType)
         {
-            /*foreach (NavigationViewItem item in MainNavBar.MenuItems) {
-                if (item.Tag.ToString() == page) {
-                }
-            }*/
-
             Type prevNavPage = MainFrame.CurrentSourcePageType;
 
             if (navPageType != null && navPageType != prevNavPage) {
@@ -77,23 +91,23 @@ namespace DatingApp
                     break;
 
                 case UiEvents.MV_HOME:
-                    NavigateToPage(typeof(HomeFragment));
+                    NavigateBarTo(typeof(HomeFragment));
                     break;
 
                 case UiEvents.MV_MESSAGES:
-                    NavigateToPage(typeof(MessagesFragment));
+                    NavigateBarTo(typeof(MessagesFragment));
                     break;
 
                 case UiEvents.MV_DATES:
-                    NavigateToPage(typeof(DatesFragment));
+                    NavigateBarTo(typeof(DatesFragment));
                     break;
 
                 case UiEvents.MV_PROFILE:
-                    NavigateToPage(typeof(ProfileFragment));
+                    NavigateBarTo(typeof(ProfileFragment));
                     break;
 
                 case UiEvents.MV_SETTINGS:
-                    NavigateToPage(typeof(SettingsFragment));
+                    NavigateBarTo(typeof(SettingsFragment));
                     break;
             }
         }
