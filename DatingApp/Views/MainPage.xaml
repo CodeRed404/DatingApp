@@ -23,6 +23,7 @@
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="False"
             IsPaneToggleButtonVisible="False"
+            OpenPaneLength="250"
             ItemInvoked="NavBar_ItemInvoked"
             
             RelativePanel.Below="TopBarPanel"
@@ -30,10 +31,8 @@
 
             <NavigationView.PaneHeader>
                 <Image
-                    Source="/Assets/AppIcon.ico"
-                    Stretch="Uniform"
-                    Height="64"
-                    Width="64"
+                    Source="/Assets/Fixie.png"
+                    Stretch="UniformToFill"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Center"
                 />

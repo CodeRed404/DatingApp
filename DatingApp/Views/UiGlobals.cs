@@ -4,7 +4,7 @@ using System.Text;
 
 namespace DatingApp.Views
 {
-    class UiGlobals
+    public class UiGlobals
     {
         // Event Requests send back from fragments
         public enum Events

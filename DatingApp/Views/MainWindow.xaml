@@ -18,19 +18,19 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TitleBar x:Name="AppTitleBar" Title="Dating App Sheikho, Tim, Markus"
+        <TitleBar x:Name="AppTitleBar" Title="Fixie by Sheikho, Tim, Markus"
                   IsPaneToggleButtonVisible="True"
                   PaneToggleRequested="TitBar_PaneToggle">
 
             <TitleBar.IconSource>
                 <ImageIconSource ImageSource="Assets/AppIcon.ico" />
             </TitleBar.IconSource>
-            
+
             <AutoSuggestBox
                 x:Name="GlobSearchBox"
-                PlaceholderText="Suchen"
-                QueryIcon="Find"
-                QuerySubmitted="GlobSearchBox_QuerySubmit"/>
+                PlaceholderText="Suche in Fixie-Premium enthalten"
+                IsEnabled="False"
+            />
         </TitleBar>
 
         <!--
