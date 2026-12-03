@@ -17,12 +17,17 @@ using Interface = DatingApp.ViewModels.Interfaces.HomeFragment;
 
 namespace DatingApp.Views
 {
-    public sealed partial class HomeFragment : Page
+    public sealed partial class HomeFragment : FragmentPage
     {
         public HomeFragment()
         {
             InitializeComponent();
             Interface.Init();
+        }
+
+        private async void BtnTest(object btn, RoutedEventArgs e)
+        {
+            SendEvent(UiGlobals.Events.MV_SETTINGS);
         }
     }
 }

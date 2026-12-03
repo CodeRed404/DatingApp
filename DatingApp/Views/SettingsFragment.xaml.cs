@@ -17,12 +17,11 @@ using Interface = DatingApp.ViewModels.Interfaces.SettingsFragment;
 
 namespace DatingApp.Views
 {
-    public sealed partial class SettingsFragment : Page
+    public sealed partial class SettingsFragment : FragmentPage
     {
         public SettingsFragment()
         {
             InitializeComponent();
-            Interface.Init();
         }
     }
 }

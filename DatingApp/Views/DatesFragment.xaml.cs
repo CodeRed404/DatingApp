@@ -17,7 +17,7 @@ using Interface = DatingApp.ViewModels.Interfaces.DatesFragment;
 
 namespace DatingApp.Views
 {
-    public sealed partial class DatesFragment : Page
+    public sealed partial class DatesFragment : FragmentPage
     {
         public DatesFragment()
         {

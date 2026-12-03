@@ -21,7 +21,7 @@ namespace DatingApp
             ExtendsContentIntoTitleBar = true;
             SetTitleBar(AppTitleBar);
 
-            AppWindow.SetIcon("Assets/AppIcon.ico");
+            AppWindow.SetIcon("/Assets/Fixie.ico");
 
             // Navigate the root frame to the main page on startup.
             RootFrame.Navigate(typeof(MainPage));
@@ -29,12 +29,8 @@ namespace DatingApp
 
         private void TitBar_PaneToggle(TitleBar tb, object obj)
         {
-            
-        }
-
-        private void GlobSearchBox_QuerySubmit(AutoSuggestBox box, AutoSuggestBoxQuerySubmittedEventArgs e)
-        {
-
+            if (RootFrame.Content is MainPage page)
+                page.ToggleNavView();
         }
     }
 }

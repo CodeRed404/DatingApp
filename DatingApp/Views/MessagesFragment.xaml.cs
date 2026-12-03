@@ -17,7 +17,7 @@ using Interface = DatingApp.ViewModels.Interfaces.MessagesFragment;
 
 namespace DatingApp.Views
 {
-    public sealed partial class MessagesFragment : Page
+    public sealed partial class MessagesFragment : FragmentPage
     {
         public MessagesFragment()
         {
