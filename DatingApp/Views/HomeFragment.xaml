@@ -6,11 +6,57 @@
     xmlns:local="using:DatingApp.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    HorizontalAlignment="Stretch"
     mc:Ignorable="d">
 
     <Grid>
 
-        <Button Content="HOME TEEST Button" Click="BtnTest"/>
+        <Border BorderBrush="Gray" BorderThickness="2" CornerRadius="10" Margin="20" Padding="20" MinWidth="700" MinHeight="300">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Border Grid.Row="0" Grid.Column="0" BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10">
+                    <PersonPicture Width="250" Height="250"/>
+                </Border>
+                
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="Merle, 18" FontSize="24"/>
+                    
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <ImageIcon Source="/Assets/Ui/Icons/map-pin.svg" Width="16" Height="16"/>
+                        <TextBlock Text="5 km entfernt"/>
+                    </StackPanel>
+                    
+                    <TextBlock Text="Über mich:" FontWeight="Bold" Margin="0,20,0,0"/>
+                    <TextBlock Text="Hier steht der Text" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20" Margin="0,20,0,0">
+                    <Button Width="60" Height="60" CornerRadius="30">
+                        <Image Source="/Assets/Ui/Icons/Decline.svg"/>
+                    </Button>
+                    <Button Width="80" Height="80" CornerRadius="40">
+                        <ImageIcon Source="/Assets/Ui/Icons/Dates.svg" />
+                    </Button>
+                    <Button Width="60" Height="60" CornerRadius="30">
+                        <ImageIcon Source="/Assets/Ui/Icons/backwards.svg"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+           
+            
+            
+
+        </Border>
 
     </Grid>
 </local:FragmentPage>
