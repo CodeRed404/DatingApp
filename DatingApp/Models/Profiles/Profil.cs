@@ -182,7 +182,7 @@ namespace DatingApp.Models.Profiles
 
         #region CONSTRUCTORS
         // AM BESTEN NEU MACHEN
-        internal Profil(Str username, Str firstname, Str lastname, Str favoriteColor, List<HOBBY> hobbies) // Noch public params adden und eventuell bool dass alle einfach public sind
+        internal Profil(string username, string firstname, string lastname, string favoriteColor, List<HOBBY> hobbies) // Noch public params adden und eventuell bool dass alle einfach public sind
         {
             CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
@@ -198,7 +198,7 @@ namespace DatingApp.Models.Profiles
             m_publicProfil = null; // Noch public instanz erstellen mit public params
         }
 
-        internal Profil(Str username, Str firstname, Str lastname) : this(username, firstname, lastname, Str.Empty, new()) { }
+        internal Profil(string username, string firstname, string lastname) : this(username, firstname, lastname, string.Empty, new()) { }
         #endregion
 
         #region FUNCTIONS
