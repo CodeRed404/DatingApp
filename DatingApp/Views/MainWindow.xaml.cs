@@ -25,6 +25,8 @@ namespace DatingApp
 
             // Navigate the root frame to the main page on startup.
             RootFrame.Navigate(typeof(MainPage));
+
+            Services.Sqlite.temp();
         }
 
         private void TitBar_PaneToggle(TitleBar tb, object obj)
