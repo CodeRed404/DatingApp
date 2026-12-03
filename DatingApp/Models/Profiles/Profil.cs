@@ -1,4 +1,4 @@
-﻿using DatingApp.Models.Auth;
+using DatingApp.Models.Auth;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
