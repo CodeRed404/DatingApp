@@ -18,7 +18,7 @@
         <NavigationView
             x:Name="MainNavBar"
             Grid.Row="1"
-            HorizontalAlignment="Left"
+            HorizontalAlignment="Stretch"
             PaneDisplayMode="Left"
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="False"
