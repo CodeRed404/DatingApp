@@ -7,38 +7,38 @@ namespace DatingApp.Models.Auth
 {
     internal class Password
     {
-        internal Str passwordHash { get; private set; } = Str.Empty;
+        internal string passwordHash { get; private set; } = string.Empty;
 
 
         #region CONSTRUCTORS
-        internal Password(Str password)
+        internal Password(string password)
         {
             passwordHash = Hash(password);
         }
         #endregion
 
         #region FUNCTIONS
-        internal void SavePassword()
+        internal void Save()
         {
             // Save password in database
         }
 
-        internal void SyncPassword()
+        internal void Sync()
         {
             // Get Password from database
         }
         #endregion
 
         #region STATIC
-        // Password Hashing and verification {
+        // Password Hashing and verification -------------
         static readonly int SALT_SIZE = 16; // in bytes
         static readonly int HASH_SIZE = 32; // in bytes
         static readonly int ITERATIONS = 600_000;
 
         static string Hash(string password)
         {
-            byte[] salt = RandomNumberGenerator.GetBytes(16);
-            byte[] hash = Rfc2898DeriveBytes.Pbkdf2(password, salt, 600_000, HashAlgorithmName.SHA256, 32);
+            byte[] salt = RandomNumberGenerator.GetBytes(SALT_SIZE);
+            byte[] hash = Rfc2898DeriveBytes.Pbkdf2(password, salt, ITERATIONS, HashAlgorithmName.SHA256, HASH_SIZE);
             return Convert.ToBase64String(salt) + "." + Convert.ToBase64String(hash);
         }
 
@@ -50,8 +50,9 @@ namespace DatingApp.Models.Auth
             byte[] password_hash = Rfc2898DeriveBytes.Pbkdf2(password, salt, ITERATIONS, HashAlgorithmName.SHA256, 32);
             return CryptographicOperations.FixedTimeEquals(password_hash, stored_hash);
         }
-        // }
+        // -------------
 
+        /*
         static bool EqualPasswords(string[] passwords)
         {
             if (passwords.Length < 1)
@@ -65,6 +66,7 @@ namespace DatingApp.Models.Auth
 
             return true;
         }
+        */
         #endregion
     }
 }
