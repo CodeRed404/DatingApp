@@ -12,5 +12,23 @@ namespace DatingApp.ViewModels.Interfaces
         {
             Debug.WriteLine("HomeFragment");
         }
+
+        // X button on the left
+        public static void ButtonDeclineClick()
+        {
+
+        }
+
+        // Hearth button in the middle
+        public static void ButtonDateClick()
+        {
+
+        }
+
+        // Back button on the right
+        public static void ButtonBackClick()
+        {
+
+        }
     }
 }

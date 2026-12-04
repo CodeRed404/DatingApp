@@ -11,5 +11,10 @@ namespace DatingApp.ViewModels.Interfaces
         {
             Debug.WriteLine("MessagesFragment");
         }
+
+        public static void SendMessage(string message)
+        {
+
+        }
     }
 }

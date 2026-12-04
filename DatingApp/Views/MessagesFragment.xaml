@@ -118,8 +118,8 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <TextBox Grid.Column="0" PlaceholderText="Nachricht schreiben..."/>
-                <Button Grid.Column="1" Margin="10,0,0,0">
+                <TextBox x:Name="MessageTextBox" Grid.Column="0" PlaceholderText="Nachricht schreiben..."/>
+                <Button Grid.Column="1" Margin="10,0,0,0" Click="ButtonSendClick">
                     <ImageIcon Source="/Assets/Ui/Icons/send.svg" Width="20" Height="20"/>
                 </Button>
             </Grid>

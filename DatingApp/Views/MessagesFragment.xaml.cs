@@ -24,5 +24,10 @@ namespace DatingApp.Views
             InitializeComponent();
             Interface.Init();
         }
+
+        private void ButtonSendClick(object sender, RoutedEventArgs e)
+        {
+            Interface.SendMessage(MessageTextBox.Text);
+        }
     }
 }

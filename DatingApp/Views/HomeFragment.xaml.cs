@@ -25,9 +25,19 @@ namespace DatingApp.Views
             Interface.Init();
         }
 
-        private async void BtnTest(object btn, RoutedEventArgs e)
+        private void ButtonDeclineClick(object sender, RoutedEventArgs e)
         {
-            SendEvent(UiGlobals.Events.MV_SETTINGS);
+            Interface.ButtonDeclineClick();
+        }
+
+        private void ButtonDateClick(object sender, RoutedEventArgs e)
+        {
+            Interface.ButtonDateClick();
+        }
+
+        private void ButtonBackClick(object sender, RoutedEventArgs e)
+        {
+            Interface.ButtonBackClick();
         }
     }
 }
