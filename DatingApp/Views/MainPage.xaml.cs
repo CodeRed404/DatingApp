@@ -5,20 +5,90 @@ using UiEvents = DatingApp.Views.UiGlobals.Events;
 
 using Interface = DatingApp.ViewModels.Interfaces.MainPage;
 using Microsoft.UI.Xaml;
-using ABI.System.Collections;
+
 
 namespace DatingApp
 {
     public sealed partial class MainPage : Page
     {
+        private static bool showLoginScreen = true;
+
         public MainPage()
         {
             InitializeComponent();
             Interface.Init();
 
+            // Set event handlers
+            Interface.SetShowLoginHandler((obj, e) => ShowLogin());
+            Interface.SetShowHomeNormalHandler((obj, e) => ShowHomeNormal());
 
-            //NavigateBarTo(typeof(HomeFragment));
-            NavigateToPage(typeof(LoginPage));
+            // NavigateBarTo(typeof(HomeFragment));
+            // NavBarDisableAllBut(typeof(ProfileFragment));
+            //ShowLogin();
+            Interface.ShowLogin();
+        }
+
+
+        private void ShowLogin()
+        {
+            // We want to show loginFragment instead of ProfileFragment
+            GetNavBarItem(typeof(ProfileFragment))?.Visibility = Visibility.Collapsed;
+            NavBarDisableAll();
+
+            var loginFrag = GetNavBarItem(typeof(LoginFragment));
+            loginFrag?.Visibility = Visibility.Visible;
+            loginFrag?.IsEnabled = true;
+
+            NavigateBarTo(typeof(LoginFragment));
+        }
+
+        // Disable login fragment and show normal ui & switch to HomeFragment
+        private void ShowHomeNormal()
+        {
+            NavBarEnableAll();
+
+            GetNavBarItem(typeof(LoginFragment))?.Visibility = Visibility.Collapsed;
+            GetNavBarItem(typeof(ProfileFragment))?.Visibility = Visibility.Visible;
+
+            NavigateBarTo(typeof(HomeFragment));
+        }
+
+        private NavigationViewItem? GetNavBarItem(Type tag)
+        {
+            // I don't care about bad code design anymore...
+            // I'VE SEEN WAY WORSE IN THIS CODEBASE!!
+            foreach (NavigationViewItem item in MainNavBar.MenuItems)
+            {
+                if ((item.Tag as string) == tag.ToString())
+                    return item;
+            }
+
+            foreach (NavigationViewItem item in MainNavBar.FooterMenuItems)
+            {
+                if ((item.Tag as string) == tag.ToString())
+                    return item;
+            }
+
+            return null;
+        }
+
+
+        private void NavBarDisableAll()
+        {
+            foreach (NavigationViewItem item in MainNavBar.MenuItems)
+                    item.IsEnabled = false;
+
+            foreach (NavigationViewItem item in MainNavBar.FooterMenuItems)
+                    item.IsEnabled = false;
+        }
+
+        private void NavBarEnableAll()
+        {
+            foreach (NavigationViewItem item in MainNavBar.MenuItems)
+                item.IsEnabled = true;
+
+            foreach (NavigationViewItem item in MainNavBar.FooterMenuItems)
+                item.IsEnabled = true;
         }
 
         private void NavBar_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs e)
@@ -78,12 +148,10 @@ namespace DatingApp
 
         public void EventReceiver(object? obj, UiEvents uiEvent)
         {
-            Debug.WriteLine("MainPage.xaml.cs: Event received: " + uiEvent);
             switch (uiEvent)
             {
-                //
                 case UiEvents.FINISH:
-                    
+                    // Not used
                     break;
 
                 case UiEvents.EXIT:
