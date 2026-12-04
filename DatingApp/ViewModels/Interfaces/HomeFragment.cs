@@ -16,7 +16,7 @@ namespace DatingApp.ViewModels.Interfaces
         // X button on the left
         public static void ButtonDeclineClick()
         {
-
+            
         }
 
         // Hearth button in the middle
