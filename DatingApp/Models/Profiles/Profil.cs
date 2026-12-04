@@ -11,7 +11,7 @@ namespace DatingApp.Models.Profiles
 {
     internal class Profil
     {
-        #region ENUMS
+        #region ENUMS_AND_STRUCTS
         internal enum INTEREST
         {
             ART,
@@ -105,13 +105,37 @@ namespace DatingApp.Models.Profiles
             SOUTHERN_ROCK,
             COUNT
         }
+
+        internal enum COLOR
+        {
+            RED,
+            GREEN,
+            BLUE,
+            ORANGE,
+            YELLOW,
+            PINK,
+            PURPLE,
+            BROWN,
+            GRAY,
+            WHITE,
+            BLACK,
+            COUNT
+        }
+
+        internal struct Address
+        {
+            string postalCode;
+            string city;
+            string street;
+            string houseNumber;
+        }
         #endregion
 
         internal string m_username { get; private set; } = string.Empty;
         internal string m_firstname { get; private set; } = string.Empty;
         internal string m_lastname { get; private set; } = string.Empty;
         internal uint m_age { get; private set; } = 0;
-        internal string m_favoriteColor { get; private set; } = string.Empty;
+        internal COLOR m_favoriteColor { get; private set; } = COLOR.BLACK;
         internal List<INTEREST> m_interests { get; private set; } = new();
         internal List<HOBBY> m_hobbies { get; private set; } = new();
         internal List<MUSIC_GENRE> m_musicTaste { get; private set; } = new();
@@ -158,17 +182,19 @@ namespace DatingApp.Models.Profiles
             }
         } = 0.0f;
         internal bool m_partner_sporty_not_matters { get; private set; } = false;
-        internal double lat = 0;
-        internal double lon = 0;
+        internal double m_lat = 0;
+        internal double m_lon = 0;
+        // address
+        internal Address m_address { get; private set; } = new();
 
         private bool m_isRegistred = false;
         private string m_email = string.Empty;
-        private Password m_password;
+        internal Password m_password { get; private set; }
 
-        private PublicProfil m_publicProfil;
+        // private PublicProfil m_publicProfil;
 
         #region MATCH_CRITERIA
-        // "Wert" der einzelnen Match Kriterien
+        // Values of the match criterias
         const float MATCH_CRITERIA_AGE = 0.25f;
         const float MATCH_CRITERIA_SMOKING = 0.25f;
         const float MATCH_CRITERIA_PLACE_OF_RESIDENCE_DISTANCE = 0.16f;
@@ -181,24 +207,35 @@ namespace DatingApp.Models.Profiles
         #endregion
 
         #region CONSTRUCTORS
-        // AM BESTEN NEU MACHEN
-        internal Profil(string username, string firstname, string lastname, string favoriteColor, List<HOBBY> hobbies) // Noch public params adden und eventuell bool dass alle einfach public sind
+        /// <summary>
+        /// Loading a profil
+        /// </summary>
+        internal Profil(string username, string firstname, string lastname, uint age, COLOR favoriteColor, List<INTEREST> interests, List<HOBBY> hobbies, List<MUSIC_GENRE> musicTaste, float humor, bool isSmoker, float smokingHate, bool hasPets, float petsHate, float sporty, float partner_sporty_wish, bool partner_sporty_not_matters, Address address, Password password)
         {
-            CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-
             m_username = username;
             m_firstname = firstname;
             m_lastname = lastname;
+            m_age = age;
             m_favoriteColor = favoriteColor;
+            m_interests = interests;
             m_hobbies = hobbies;
-
-            if (m_isSmoker)
-                m_smokingHate = 0.0f;
-
-            m_publicProfil = null; // Noch public instanz erstellen mit public params
+            m_musicTaste = musicTaste;
+            m_humor = humor;
+            m_isSmoker = isSmoker;
+            m_smokingHate = smokingHate;
+            m_hasPets = hasPets;
+            m_petsHate = petsHate;
+            m_sporty = sporty;
+            m_partner_sporty_wish = partner_sporty_wish;
+            m_partner_sporty_not_matters = partner_sporty_not_matters;
+            m_address = address;
+            m_password = password;
         }
 
-        internal Profil(string username, string firstname, string lastname) : this(username, firstname, lastname, string.Empty, new()) { }
+        internal Profil(string username, string firstname, string lastname, uint age, Address address, Password password) : this(username, firstname, lastname, age, favoriteColor:COLOR.PINK, interests:new(), hobbies:new(), musicTaste:new(), humor:0.5f, isSmoker: false, smokingHate:0.5f, hasPets:false, petsHate:0.0f, sporty:0.5f, partner_sporty_wish:0.5f, partner_sporty_not_matters:true, address, password)
+        {
+            
+        }
         #endregion
 
         #region FUNCTIONS
@@ -226,18 +263,18 @@ namespace DatingApp.Models.Profiles
             m_musicTaste.Add(musicGenre);
         }
 
-        internal async void SetAddress(string address)
+        internal async void SetAddress(Address address)
         {
             try
             {
                 using HttpClient client = new HttpClient();
                 client.DefaultRequestHeaders.UserAgent.ParseAdd("Agent (mail@mail.de)");
 
-                string url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(address)}&format=jsonv2&limit=1";
+                string url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(address.)}&format=jsonv2&limit=1";
                 JsonNode address_jsonNode = JsonNode.Parse(await client.GetStringAsync(url))[0];
 
-                lat = double.Parse(address_jsonNode["lat"].ToString());
-                lon = double.Parse(address_jsonNode["lon"].ToString());
+                m_lat = double.Parse(address_jsonNode["lat"].ToString());
+                m_lon = double.Parse(address_jsonNode["lon"].ToString());
             }
             catch (Exception e)
             {
@@ -260,7 +297,7 @@ namespace DatingApp.Models.Profiles
             match_percentage += MATCH_CRITERIA_SMOKING * GetPartnerSmokingMatch(p1.m_isSmoker, p1.m_smokingHate, p2.m_isSmoker, p2.m_smokingHate);
 
             // Place of residence distance
-            match_percentage += MATCH_CRITERIA_PLACE_OF_RESIDENCE_DISTANCE * GetPartnerAdressMatch(p1.lat, p2.lon, p2.lat, p2.lon);
+            match_percentage += MATCH_CRITERIA_PLACE_OF_RESIDENCE_DISTANCE * GetPartnerAdressMatch(p1.m_lat, p2.m_lon, p2.m_lat, p2.m_lon);
 
             // Humor
             match_percentage += MATCH_CRITERIA_HUMOR * GetPartnerHumorMatch(p1.m_humor, p2.m_humor);
@@ -289,10 +326,6 @@ namespace DatingApp.Models.Profiles
         private static uint MaxPartnerAge(uint age) { return (age - 7) * 2; }
         private static float GetPartnerAgeMatch(uint p1_age, uint p2_age)
         {
-            // Ja, wenn ein Junge 18 ist, darf er (nach der Formel (in MinPartnerAge()) eine 16 jaehrige daten oder mit ihr schreiben,
-            // obwohl die App ab 18 ist, aber das ist gewollt (fragen Sie mich einfach wenn Sie wollen (schwierig es hier zu erklären)
-            // oder Sie erkennen in dem folgendem Code wieso es gewollt ist ( beim Alter))
-
             float ageMatch = 0.0f; // percent
 
             uint ageDifference = p1_age > p2_age ? p1_age - p2_age : p2_age - p1_age;

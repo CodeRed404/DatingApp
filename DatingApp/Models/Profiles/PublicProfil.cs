@@ -7,17 +7,13 @@ namespace DatingApp.Models.Profiles
 {
     internal class PublicProfil
     {
-        internal string m_username { get; private set; } = string.Empty; // weg
-        internal string m_firstname { get; private set; } = string.Empty;
-        internal string m_lastname { get; private set; } = string.Empty;
-        internal string m_email { get; private set; } = string.Empty;
+        internal readonly string m_firstname;
+        internal readonly string m_lastname;
 
-        internal PublicProfil(string username, string firstname, string lastname, string email)
+        internal PublicProfil(string firstname, string lastname)
         {
-            m_username = username;
             m_firstname = firstname;
             m_lastname = lastname;
-            m_email = email;
         }
     }
 }

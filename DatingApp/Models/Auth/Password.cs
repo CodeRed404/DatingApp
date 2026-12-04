@@ -11,9 +11,15 @@ namespace DatingApp.Models.Auth
 
 
         #region CONSTRUCTORS
-        internal Password(string password)
+        internal Password(string password, bool isHash = false)
         {
-            passwordHash = Hash(password);
+            if (!isHash)
+            {
+                passwordHash = Hash(password);
+            } else
+            {
+                passwordHash = password;
+            }
         }
         #endregion
 
