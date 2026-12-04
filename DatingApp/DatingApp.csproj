@@ -113,7 +113,6 @@
     <Folder Include="Models\Chat\" />
     <Folder Include="Models\Matching\" />
     <Folder Include="Services\" />
-    <Folder Include="ViewModels\" />
   </ItemGroup>
   <ItemGroup>
     <None Update="Assets\Fixie.png">
@@ -123,7 +122,7 @@
     <Page Update="Views\RegisterFragment.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Update="Views\LoginPage.xaml">
+    <Page Update="Views\LoginFragment.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

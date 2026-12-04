@@ -52,13 +52,20 @@
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
-                <NavigationViewItem Tag="DatingApp.Views.DatesFragment" Content="Dates">
+                <NavigationViewItem Tag="DatingApp.Views.DatesFragment" Content="Dates" >
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="/Assets/Ui/Icons/Dates.svg"/>
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
                 <NavigationViewItem Tag="DatingApp.Views.ProfileFragment" Content="Profil">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="/Assets/Ui/Icons/Profile.svg"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <!-- Hidden per default -->
+                <NavigationViewItem Tag="DatingApp.Views.LoginFragment" Content="Login" Visibility="Collapsed">
                     <NavigationViewItem.Icon>
                         <ImageIcon Source="/Assets/Ui/Icons/Profile.svg"/>
                     </NavigationViewItem.Icon>
