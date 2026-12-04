@@ -13,10 +13,24 @@ namespace DatingApp.ViewModels.Interfaces
         }
 
         // Called when "Anmelden" is pressed. Return true if login sucessfull, false otherwise
-        public static bool Login(string username, string password)
+        public static void Login(string username, string password) // change return type to void
         {
+            Models.Profiles.Profil? profil = Services.Sqlite.LoadProfile(username);
 
-            return true;
+            if (profil == null)
+            {
+                DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer("user not found, maybe mistyped or register a new account. (usernames are only in small characters!)");
+            }
+
+            if (Models.Auth.Password.Verify(password, profil.m_password.m_password_salt_hash))
+            {
+
+            }
+        }
+
+        private static void DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer(string error)
+        {
+            // (Vermutlich:?) Content vom Textbox auf error aendern
         }
     }
 }

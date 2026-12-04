@@ -139,48 +139,13 @@ namespace DatingApp.Models.Profiles
         internal List<INTEREST> m_interests { get; private set; } = new();
         internal List<HOBBY> m_hobbies { get; private set; } = new();
         internal List<MUSIC_GENRE> m_musicTaste { get; private set; } = new();
-        internal float m_humor
-        {
-            get;
-            private set
-            {
-                m_humor = setBetween(value);
-            }
-        } = 0.0f;
+        internal float m_humor { get; private set; } = 0.0f;
         internal bool m_isSmoker { get; private set; } = false;
-        internal float m_smokingHate
-        {
-            get;
-            private set
-            {
-                m_smokingHate = setBetween(value);
-            }
-        } = 0.0f;
+        internal float m_smokingHate { get; private set; } = 0.0f;
         internal bool m_hasPets { get; private set; } = false;
-        internal float m_petsHate
-        {
-            get;
-            private set
-            {
-                m_petsHate = setBetween(value);
-            }
-        } = 0.0f;
-        internal float m_sporty
-        {
-            get;
-            private set
-            {
-                m_sporty = setBetween(value);
-            }
-        } = 0.0f;
-        internal float m_partner_sporty_wish
-        {
-            get;
-            private set
-            {
-                m_partner_sporty_wish = setBetween(value);
-            }
-        } = 0.0f;
+        internal float m_petsHate { get; private set; } = 0.0f;
+        internal float m_sporty { get; private set; } = 0.0f;
+        internal float m_partner_sporty_wish { get; private set; } = 0.0f;
         internal bool m_partner_sporty_not_matters { get; private set; } = false;
         internal double m_lat = 0;
         internal double m_lon = 0;
