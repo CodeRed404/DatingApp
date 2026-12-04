@@ -124,10 +124,10 @@ namespace DatingApp.Models.Profiles
 
         internal struct Address
         {
-            string postalCode;
-            string city;
-            string street;
-            string houseNumber;
+            internal string postalCode;
+            internal string city;
+            internal string street;
+            internal string houseNumber;
         }
         #endregion
 
@@ -270,7 +270,7 @@ namespace DatingApp.Models.Profiles
                 using HttpClient client = new HttpClient();
                 client.DefaultRequestHeaders.UserAgent.ParseAdd("Agent (mail@mail.de)");
 
-                string url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(address.)}&format=jsonv2&limit=1";
+                string url = ""; // $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(address.)}&format=jsonv2&limit=1";
                 JsonNode address_jsonNode = JsonNode.Parse(await client.GetStringAsync(url))[0];
 
                 m_lat = double.Parse(address_jsonNode["lat"].ToString());
