@@ -1,6 +1,7 @@
 ﻿using Microsoft.Data.Sqlite;
-using Microsoft.UI.Xaml.Controls;
+using DatingApp.Models.Profiles;
 using static DatingApp.Models.Profiles.Profil;
+using DatingApp.Models.Auth;
 
 
 namespace DatingApp.Services
@@ -29,24 +30,39 @@ namespace DatingApp.Services
 
             CreateTablesIfNotExists();
 
-            /*
-            var p1 = new Models.Profiles.Profil("leck", "eier", "idiot");
-            p1.AddMusicGenre(Models.Profiles.Profil.MUSIC_GENRE.TECHNO);
-            p1.AddMusicGenre(Models.Profiles.Profil.MUSIC_GENRE.ELECTRONIC);
-            p1.AddMusicGenre(Models.Profiles.Profil.MUSIC_GENRE.HOUSE);
+            var addr1 = new Profil.Address
+            {
+                postalCode = "34572",
+                city = "Koeln",
+                street = "Tolle Strasse",
+                houseNumber = "34A"
+            };
 
-            p1.AddHobby(Models.Profiles.Profil.HOBBY.PROGRAMMING);
-            p1.AddHobby(Models.Profiles.Profil.HOBBY.STRATEGY_GAMES);
+            var pw1 = new Password("kakapopo");
+            var p1 = new Profil("markus67", "Markus", "Goose", 20, addr1, pw1);
+            p1.AddHobby(HOBBY.BASEBALL);
+            p1.AddHobby(HOBBY.PROGRAMMING);
 
-            p1.AddInterest(Models.Profiles.Profil.INTEREST.COMPUTERS);
-            p1.AddInterest(Models.Profiles.Profil.INTEREST.CYBER_SECURITY);
 
+            var addr2 = new Profil.Address
+            {
+                postalCode = "34572",
+                city = "Koeln",
+                street = "Tolle Strasse",
+                houseNumber = "34A"
+            };
 
+            var pw2 = new Password("kakapodpo");
+            var p2 = new Profil("dmarkus67", "Marasdfkus", "Gooadsfse", 20, addr2, pw2);
+            p2.AddHobby(HOBBY.STRATEGY_GAMES);
+            p2.AddHobby(HOBBY.SURFING);
+            p2.AddHobby(HOBBY.YOGA);
             SaveProfile(p1);
-            SaveProfile(new Models.Profiles.Profil("dein", "vater", "lol"));*/
+            SaveProfile(p2);
 
-            var ss = LoadProfile("leck");
 
+            var ss = LoadProfile("markus67");
+            var s2s = LoadProfile("dmarkus67");
         }
 
         private static string appDir(string childPath)
@@ -97,8 +113,6 @@ namespace DatingApp.Services
                     sporty FLOAT,
                     partnerSportyWish FLOAT,
                     partnerSportyNoMatters BOOLEAN,
-                    lat DOUBLE,
-                    lon DOUBLE,
                     ProfileAddress_idProfileAddress INT NOT NULL,
                     password_passwordHash VARCHAR(48) NOT NULL,
 
@@ -163,24 +177,10 @@ namespace DatingApp.Services
         {
         }
 
-        /*
-                        CREATE TABLE IF NOT EXISTS ProfileAddress (
-                    idProfileAddress INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
-                    postalCode VARCHAR(45) NOT NULL,
-                    city VARCHAR(45) NOT NULL,
-                    street VARCHAR(45) NOT NULL,
-                    houseNumber VARCHAR(45) NOT NULL,
-
-                    UNIQUE(postalCode, city, street, houseNumber)
-
-        */
-
         public static void SaveProfile(Models.Profiles.Profil prof)
         {
             // TODO: Find some way to handle exceptions
             SqliteCommand insert = NewCommand();
-
-            SqliteDataReader reader;
             SqliteCommand select = NewCommand();
 
             // First, insert Address ... check if it already exists!
@@ -196,54 +196,31 @@ namespace DatingApp.Services
             select.Parameters.AddWithValue("@houseNumber", prof.m_address.houseNumber);
 
             select.ExecuteNonQuery();
-            reader = select.ExecuteReader();
 
             // Try to get id from existing Address
-            int addrId = -1;
-            while (reader.Read())
-                addrId = reader.GetInt32(0);
+            long addrId = -1;
+            object? res = select.ExecuteScalar();
+
+            if (res is long id)
+                addrId = id;
             
             if (addrId == -1) {
                 // Address does not exist in database and needs to be created
-                
+                insert.CommandText = @"
+                    INSERT OR REPLACE INTO ProfileAddress(
+                        postalCode, city, street, houseNumber
+                    ) VALUES (
+                        @postalCode, @city, @street, @houseNumber
+                    ) RETURNING idProfileAddress;
+                ";
+
+                insert.Parameters.AddWithValue("@postalCode", prof.m_address.postalCode);
+                insert.Parameters.AddWithValue("@city", prof.m_address.city);
+                insert.Parameters.AddWithValue("@street", prof.m_address.street);
+                insert.Parameters.AddWithValue("@houseNumber", prof.m_address.houseNumber);
+                addrId = (long)insert.ExecuteScalar()!;
             }
-            else {
-                // Address already exists in database
-            }
-
-
-            /*
-             
-            reader = select.ExecuteReader();
-
-            // For each found Interest
-            while (reader.Read())
-                profInterests.Add((INTEREST)reader.GetInt32(1));
-            reader.Close();
-
-            */
-
-
-
-            insert.CommandText = @"
-                INSERT OR REPLACE INTO ProfileAddress(
-                    postalCode, city, street, houseNumber
-                ) VALUES (
-                    @postalCode, @city, @street, @houseNumber
-                );
-            ";
-
-            insert.Parameters.AddWithValue("@postalCode", prof.m_address.postalCode);
-            insert.Parameters.AddWithValue("@city", prof.m_address.city);
-            insert.Parameters.AddWithValue("@street", prof.m_address.street);
-            insert.Parameters.AddWithValue("@houseNumber", prof.m_address.houseNumber);
-            insert.ExecuteNonQuery();
-
-
-
-
-
-
+            // Address should really exist now!!!
 
 
             // Then, insert base Profile
@@ -252,11 +229,13 @@ namespace DatingApp.Services
                 INSERT OR REPLACE INTO Profiles(
                     idUsername, firstName, lastName, age, favouriteColor, humor,
                     isSmoker, smokingHate, hasPets, petsHate, sporty, partnerSportyWish,
-                    partnerSportyNoMatters, lat, lon, password_passwordHash
+                    partnerSportyNoMatters, ProfileAddress_idProfileAddress,
+                    password_passwordHash
                 ) VALUES (
                     @idUsername, @firstName, @lastName, @age, @favouriteColor, @humor,
                     @isSmoker, @smokingHate, @hasPets, @petsHate, @sporty, @partnerSportyWish,
-                    @partnerSportyNoMatters, @lat, @lon, @password_passwordHash
+                    @partnerSportyNoMatters, @ProfileAddress_idProfileAddress,
+                    @password_passwordHash
                 );
             ";
 
@@ -275,9 +254,8 @@ namespace DatingApp.Services
             insert.Parameters.AddWithValue("@partnerSportyWish", prof.m_partner_sporty_wish);
 
             insert.Parameters.AddWithValue("@partnerSportyNoMatters", prof.m_partner_sporty_not_matters);
-            insert.Parameters.AddWithValue("@lat", prof.m_lat);
-            insert.Parameters.AddWithValue("@lon", prof.m_lon);
-            insert.Parameters.AddWithValue("@password_passwordHash", prof.m_password.passwordHash);
+            insert.Parameters.AddWithValue("@ProfileAddress_idProfileAddress", addrId);
+            insert.Parameters.AddWithValue("@password_passwordHash", prof.m_password.m_password_salt_hash);
 
             insert.ExecuteNonQuery();
 
@@ -351,7 +329,6 @@ namespace DatingApp.Services
         public static Models.Profiles.Profil? LoadProfile(string profileUsername)
         {
             // TODO: Find some way to handle exceptions
-            // SELECT * FROM Profiles WHERE idUsername == 'testuser';
 
             SqliteCommand select = NewCommand();
             SqliteDataReader reader;
@@ -421,9 +398,7 @@ namespace DatingApp.Services
             while (reader.Read())
                 profMusicTastes.Add((MUSIC_GENRE)reader.GetInt32(1));
             reader.Close();
-
             // ~Read Lists~
-            // ------------------------------------------
 
 
             // Read & create Profile
@@ -432,9 +407,14 @@ namespace DatingApp.Services
                 SELECT
                     idUsername, firstName, lastName, age, favouriteColor, humor,
                     isSmoker, smokingHate, hasPets, petsHate, sporty, partnerSportyWish,
-                    partnerSportyNoMatters, lat, lon, password_passwordHash
+                    partnerSportyNoMatters, a.postalCode, a.city,
+                    a.street, a.houseNumber, password_passwordHash
                 FROM
-                    Profiles WHERE idUsername == @profileUsername
+                    Profiles
+                JOIN
+                    ProfileAddress as a
+                        ON ProfileAddress_idProfileAddress = a.idProfileAddress;
+                WHERE idUsername == @profileUsername
             ";
 
             select.Parameters.AddWithValue("@profileUsername", profileUsername);
@@ -442,26 +422,25 @@ namespace DatingApp.Services
             reader = select.ExecuteReader();
 
 
-
-
-            // TODO:
-            Models.Profiles.Profil.Address profAddress = new();
-
-
-
-
-
-            Models.Profiles.Profil? prof = null;
+            Profil? prof = null;
 
             // Should only read a single entry but this is the recommended way
             while (reader.Read())
             {
+                Address profAddress = new()
+                {
+                    postalCode = reader.GetString(13),
+                    city = reader.GetString(14),
+                    street = reader.GetString(15),
+                    houseNumber = reader.GetString(16)
+                };
+
                 prof = new Models.Profiles.Profil(
                     reader.GetString(0), reader.GetString(1), reader.GetString(2), (uint)reader.GetInt32(3),
                     (COLOR)reader.GetInt32(4), profInterests, profHobbies, profMusicTastes,
                     reader.GetFloat(5), reader.GetBoolean(6), reader.GetFloat(7), reader.GetBoolean(8), reader.GetFloat(9),
                     reader.GetFloat(10), reader.GetFloat(11), reader.GetBoolean(12), profAddress,
-                    new Models.Auth.Password(reader.GetString(15), true)
+                    new (reader.GetString(17), true)
                 );
             }
             reader.Close();
