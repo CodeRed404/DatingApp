@@ -40,13 +40,13 @@
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20" Margin="0,20,0,0">
-                    <Button Width="60" Height="60" CornerRadius="30">
+                    <Button Width="60" Height="60" CornerRadius="30" Click="ButtonDeclineClick">
                         <Image Source="/Assets/Ui/Icons/Decline.svg"/>
                     </Button>
-                    <Button Width="80" Height="80" CornerRadius="40">
+                    <Button Width="80" Height="80" CornerRadius="40" Click="ButtonDateClick">
                         <ImageIcon Source="/Assets/Ui/Icons/Dates.svg" />
                     </Button>
-                    <Button Width="60" Height="60" CornerRadius="30">
+                    <Button Width="60" Height="60" CornerRadius="30" Click="ButtonBackClick">
                         <ImageIcon Source="/Assets/Ui/Icons/backwards.svg"/>
                     </Button>
                 </StackPanel>
