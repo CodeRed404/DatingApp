@@ -21,6 +21,7 @@ namespace DatingApp.Views
     /// <summary>
     /// An empty page that can be used on its own or navigated to within a Frame.
     /// </summary>
+    /// Wenn Schalter von sportlichkeit des partners egal aus ist, soll der slider dsrunter ausgegraut werden
     public sealed partial class ProfileFragment : FragmentPage
     {
         public ProfileFragment()

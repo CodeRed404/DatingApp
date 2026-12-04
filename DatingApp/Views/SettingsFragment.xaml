@@ -9,6 +9,53 @@
     mc:Ignorable="d">
 
     <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-        <TextBox Text="**Settings**"/>
+        <ScrollViewer>
+            <StackPanel Margin="20" Spacing="20">
+
+                <Grid>
+                    <TextBlock Text="Einstellungen" FontSize="24"/>
+                    <Button Content="Änderungen speichern" HorizontalAlignment="Right"/>
+                </Grid>
+                
+                <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Padding="20">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Konto &amp; Sicherheit" FontWeight="Bold"/>
+                        <Button Content="E-Mail Adresse" HorizontalAlignment="Stretch"/>
+                        <Button Content="Passwort ändern" HorizontalAlignment="Stretch"/>
+                        <Button Content="Konto löschen" HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+                </Border>
+
+                <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Padding="20">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Privatsphäre" FontWeight="Bold"/>
+                        <ToggleSwitch Header="Profil sichtbar" IsOn="True"/>
+                        <ToggleSwitch Header="Online-Status anzeigen" IsOn="True"/>
+                      
+                    </StackPanel>
+                </Border>
+
+                <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Padding="20">
+                    <StackPanel Spacing="10">
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="App-Einstellungen" FontWeight="Bold"/>
+                            <TextBlock Text="Fixie-Premium" Foreground="#ff80c0" FontWeight="SemiBold"/>
+                        </StackPanel>
+
+                        <ComboBox Header="Sprache" SelectedIndex="0" MinWidth="200" IsEnabled="False">
+                            <ComboBoxItem Content="Deutsch"/>
+                            <ComboBoxItem Content="English"/>
+                        </ComboBox>
+
+                        <ToggleSwitch Header="Dunkelmodus" IsOn="True" IsEnabled="False"/>
+
+                        <TextBlock Text="Diese Einstellungen sind nur in Fixie-Premium enthalten." Opacity="0.6" TextWrapping="Wrap"/>
+
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        
     </Grid>
 </local:FragmentPage>

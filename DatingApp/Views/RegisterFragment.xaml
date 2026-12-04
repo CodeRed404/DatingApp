@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="DatingApp.Views.RegisterFragment"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DatingApp.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid>
+        <ScrollViewer>
+            <StackPanel Width="350" Spacing="15" HorizontalAlignment="Center" Margin="0,40,0,40">
+                <TextBlock Text="Konto erstellen" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
+
+                <TextBox x:Name="UsernameBox" Header="Username" PlaceholderText="@beispiel"/>
+                <TextBox x:Name="VornameBox" Header="Vorname" PlaceholderText="Vorname"/>
+                <TextBox x:Name="NachnameBox" Header="Nachname" PlaceholderText="Nachname"/>
+
+                <NumberBox x:Name="AlterBox" Header="Alter" PlaceholderText="18" Minimum="18" Maximum="99" SpinButtonPlacementMode="Inline"/>
+
+                <TextBox x:Name="StrasseBox" Header="Straße und Hausnummer" PlaceholderText="Musterstraße 1"/>
+
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" x:Name="PlzBox" Header="PLZ" PlaceholderText="51465" MaxLength="5"/>
+                    <TextBox Grid.Column="1" x:Name="OrtBox" Header="Ort" PlaceholderText="Bergisch Gladbach"/>
+
+                    
+                    <PasswordBox x:Name="PasswortBox" Header="Passwort" PlaceholderText="Passwort"/>
+
+                    <Button x:Name="RegistrierenButton" Content="Registrieren" HorizontalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="5">
+                        <TextBlock Text="Schon ein Konto?" VerticalAlignment="Center"/>
+                        <HyperlinkButton Content="Anmelden"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+    </Grid>
+</Page>

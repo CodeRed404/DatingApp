@@ -26,23 +26,63 @@
         </Border>
         <ScrollViewer Grid.Column="1">
             <StackPanel Margin="20" Spacing="10">
-                
+                <TextBlock Text="Markus,18" FontSize="24"/>
+                <TextBlock Text="@markus" Opacity="0.6"/>
+
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <ImageIcon Source="/Assets/Ui/Icons/map-pin.svg" Width="16" Height="16"/>
+                    <TextBlock Text="Bergisch Gladbach"/>
+                </StackPanel>
+
+                <TextBlock Text="Interessen" FontWeight="Bold" Margin="0,10,0,0"/>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button Content="Computers" CornerRadius="15"/>
+                    <Button Content="IT" CornerRadius="15"/>
+                    <Button Content="Robotics" CornerRadius="15"/>
+                    <Button Content="+" CornerRadius="15"/>
+                </StackPanel>
+
+                <TextBlock Text="Hobbys" FontWeight="Bold" Margin="0,10,0,0"/>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button Content="Programming" CornerRadius="15"/>
+                    <Button Content="Chess" CornerRadius="15"/>
+                    <Button Content="Running" CornerRadius="15"/>
+                </StackPanel>
+
+                <TextBlock Text="Musikgeschmack" FontWeight="Bold" Margin="0,10,0,0"/>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button Content="Metal" CornerRadius="15"/>
+                    <Button Content="Electronic" CornerRadius="15"/>
+                    <Button Content="Rock" CornerRadius="15"/>
+                </StackPanel>
+
+                <TextBlock Text="Über mich:" FontWeight="Bold" Margin="0,10,0,0"/>
+                <TextBlock Text="Hi, ich bin Markus! :) Ich liebe Programmieren, Linux und Sport." TextWrapping="Wrap"/>
+
+                <ToggleSwitch Header="Hat Haustiere" IsOn="False"/>
+                <ToggleSwitch Header="Raucher" IsOn="False"/>
+                <Slider Header="Humor" Minimum="0" Maximum="100" Value="70"/>
+                <Slider Header="Sportlichkeit" Minimum="0" Maximum="100" Value="60"/>
+
+                <TextBlock Text="Suchpräferenzen" FontWeight="Bold" Margin="0,10,0,0"/>
+                <Slider Header="Alter: 18-25" Minimum="18" Maximum="60" Value="25"/>
+                <Slider Header="Entfernung bis 30 km" Minimum="1" Maximum="100" Value="30"/>
+
+                <Slider Header="Rauchen stört mich (0 bis 100 %)" Minimum="0" Maximum="100" Value="50"/>
+                <Slider Header="Haustiere stören mich (0 bis 100 %)" Minimum="0" Maximum="100" Value="50"/>
+
+                <ToggleSwitch x:Name="SportEgalSchalter" Header="Sportlichkeit des Partners ist mir egal" IsOn="False"/>
+                <Slider x:Name="SportWunschSlider" Header="Wunsch: Wie sportlich soll der Partner sein?" Minimum="0" Maximum="100" Value="50"/>
+                <Button Content="Profil bearbeiten" HorizontalAlignment="Stretch" Margin="0,10,0,0"/>
+
             </StackPanel>
         </ScrollViewer>
 
-        <TextBlock Text="Markus,18" FontSize="24"/>
-        <TextBlock Text="@markus" Opacity="0.6"/>
+        
 
-        <StackPanel Orientation="Horizontal" Spacing="6">
-            <ImageIcon Source="/Assets/Ui/Icons/map-pin.svg" Width="16" Height="16"/>
-            <TextBlock Text="Bergisch Gladbach"/>
-        </StackPanel>
 
-        <TextBlock Text="Interessen" FontWeight="Bold" Margin="0,10,0,0"/>
-        <StackPanel Orientation="Horizontal" Spacing="10">
-            <Button Content="Computers" CornerRadius="15"/>
-            
-        </StackPanel>
+
+
 
 
 

@@ -17,7 +17,8 @@ namespace DatingApp
             Interface.Init();
 
 
-            NavigateBarTo(typeof(HomeFragment));
+            //NavigateBarTo(typeof(HomeFragment));
+            NavigateToPage(typeof(LoginPage));
         }
 
         private void NavBar_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs e)

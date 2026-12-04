@@ -27,6 +27,7 @@
     <None Remove="Views\HomeFragment.xaml" />
     <None Remove="Views\MessagesFragment.xaml" />
     <None Remove="Views\ProfileFragment.xaml" />
+    <None Remove="Views\RegisterFragment.xaml" />
     <None Remove="Views\SettingsFragment.xaml" />
   </ItemGroup>
 
@@ -113,13 +114,18 @@
     <Folder Include="Models\Matching\" />
     <Folder Include="Services\" />
     <Folder Include="ViewModels\" />
-    <Folder Include="Views\" />
   </ItemGroup>
   <ItemGroup>
     <None Update="Assets\Fixie.png">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
+    <Page Update="Views\RegisterFragment.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Views\LoginPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 
   <!--
