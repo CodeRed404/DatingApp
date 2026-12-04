@@ -1,6 +1,6 @@
 ﻿using Microsoft.Data.Sqlite;
 using DatingApp.Models.Profiles;
-using static DatingApp.Models.Profiles.Profil;
+using static DatingApp.Models.Profiles.Profile;
 using DatingApp.Models.Auth;
 
 
@@ -30,7 +30,7 @@ namespace DatingApp.Services
 
             CreateTablesIfNotExists();
 
-            var addr1 = new Profil.Address
+            var addr1 = new Profile.Address
             {
                 postalCode = "34572",
                 city = "Koeln",
@@ -39,12 +39,12 @@ namespace DatingApp.Services
             };
 
             var pw1 = new Password("kakapopo");
-            var p1 = new Profil("markus67", "Markus", "Goose", 20, addr1, pw1);
+            var p1 = new Profile("markus67", "Markus", "Goose", 20, addr1, pw1);
             p1.AddHobby(HOBBY.BASEBALL);
             p1.AddHobby(HOBBY.PROGRAMMING);
 
 
-            var addr2 = new Profil.Address
+            var addr2 = new Profile.Address
             {
                 postalCode = "34572",
                 city = "Koeln",
@@ -53,7 +53,7 @@ namespace DatingApp.Services
             };
 
             var pw2 = new Password("kakapodpo");
-            var p2 = new Profil("dmarkus67", "Marasdfkus", "Gooadsfse", 20, addr2, pw2);
+            var p2 = new Profile("dmarkus67", "Marasdfkus", "Gooadsfse", 20, addr2, pw2);
             p2.AddHobby(HOBBY.STRATEGY_GAMES);
             p2.AddHobby(HOBBY.SURFING);
             p2.AddHobby(HOBBY.YOGA);
@@ -177,7 +177,7 @@ namespace DatingApp.Services
         {
         }
 
-        public static void SaveProfile(Models.Profiles.Profil prof)
+        public static void SaveProfile(Models.Profiles.Profile prof)
         {
             // TODO: Find some way to handle exceptions
             SqliteCommand insert = NewCommand();
@@ -326,7 +326,7 @@ namespace DatingApp.Services
             }
         }
 
-        public static Models.Profiles.Profil? LoadProfile(string profileUsername)
+        public static Models.Profiles.Profile? LoadProfile(string profileUsername)
         {
             // TODO: Find some way to handle exceptions
 
@@ -413,8 +413,8 @@ namespace DatingApp.Services
                     Profiles
                 JOIN
                     ProfileAddress as a
-                        ON ProfileAddress_idProfileAddress = a.idProfileAddress;
-                WHERE idUsername == @profileUsername
+                        ON ProfileAddress_idProfileAddress = a.idProfileAddress
+                WHERE idUsername == @profileUsername;
             ";
 
             select.Parameters.AddWithValue("@profileUsername", profileUsername);
@@ -422,7 +422,7 @@ namespace DatingApp.Services
             reader = select.ExecuteReader();
 
 
-            Profil? prof = null;
+            Profile? prof = null;
 
             // Should only read a single entry but this is the recommended way
             while (reader.Read())
@@ -435,7 +435,7 @@ namespace DatingApp.Services
                     houseNumber = reader.GetString(16)
                 };
 
-                prof = new Models.Profiles.Profil(
+                prof = new Models.Profiles.Profile(
                     reader.GetString(0), reader.GetString(1), reader.GetString(2), (uint)reader.GetInt32(3),
                     (COLOR)reader.GetInt32(4), profInterests, profHobbies, profMusicTastes,
                     reader.GetFloat(5), reader.GetBoolean(6), reader.GetFloat(7), reader.GetBoolean(8), reader.GetFloat(9),

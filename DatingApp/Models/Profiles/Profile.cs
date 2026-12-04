@@ -9,7 +9,7 @@ using System.Text.Json.Nodes;
 
 namespace DatingApp.Models.Profiles
 {
-    internal class Profil
+    internal class Profile
     {
         #region ENUMS_AND_STRUCTS
         internal enum INTEREST
@@ -175,7 +175,7 @@ namespace DatingApp.Models.Profiles
         /// <summary>
         /// Loading a profil
         /// </summary>
-        internal Profil(string username, string firstname, string lastname, uint age, COLOR favoriteColor, List<INTEREST> interests, List<HOBBY> hobbies, List<MUSIC_GENRE> musicTaste, float humor, bool isSmoker, float smokingHate, bool hasPets, float petsHate, float sporty, float partner_sporty_wish, bool partner_sporty_not_matters, Address address, Password password)
+        internal Profile(string username, string firstname, string lastname, uint age, COLOR favoriteColor, List<INTEREST> interests, List<HOBBY> hobbies, List<MUSIC_GENRE> musicTaste, float humor, bool isSmoker, float smokingHate, bool hasPets, float petsHate, float sporty, float partner_sporty_wish, bool partner_sporty_not_matters, Address address, Password password)
         {
             m_username = username;
             m_firstname = firstname;
@@ -195,9 +195,11 @@ namespace DatingApp.Models.Profiles
             m_partner_sporty_not_matters = partner_sporty_not_matters;
             m_address = address;
             m_password = password;
+
+            // calc lat and lon
         }
 
-        internal Profil(string username, string firstname, string lastname, uint age, Address address, Password password) : this(username, firstname, lastname, age, favoriteColor:COLOR.PINK, interests:new(), hobbies:new(), musicTaste:new(), humor:0.5f, isSmoker: false, smokingHate:0.5f, hasPets:false, petsHate:0.0f, sporty:0.5f, partner_sporty_wish:0.5f, partner_sporty_not_matters:true, address, password)
+        internal Profile(string username, string firstname, string lastname, uint age, Address address, Password password) : this(username, firstname, lastname, age, favoriteColor:COLOR.PINK, interests:new(), hobbies:new(), musicTaste:new(), humor:0.5f, isSmoker: false, smokingHate:0.5f, hasPets:false, petsHate:0.0f, sporty:0.5f, partner_sporty_wish:0.5f, partner_sporty_not_matters:true, address, password)
         {
             
         }
@@ -251,7 +253,7 @@ namespace DatingApp.Models.Profiles
 
         #region STATIC
         #region MATCH_SYSTEM
-        internal static float Match(Profil p1, Profil p2)
+        internal static float Match(Profile p1, Profile p2)
         {
             float match_percentage = 0.0f;
 

@@ -6,24 +6,24 @@ namespace DatingApp.Models
 {
     internal static class Manager
     {
-        static Profiles.Profil user = null;
-        static List<Profiles.PublicProfil> suggestionProfiles = new();
+        private static Profiles.Profile user = null;
+        static List<Profiles.PublicProfile> suggestionProfiles = new();
 
         internal static void Init()
         {
             // Get (random?) suggestion profiles for suggestions
         }
 
-        internal static void LoadProfil(string username)
+        internal static bool LoadProfil(string username)
         {
-            var user_ = Services.Sqlite.LoadProfile(username);
-            if (user_ != null)
+            Models.Profiles.Profile? user_ = Services.Sqlite.LoadProfile(username);
+            if (user_ == null)
             {
-                user = user_;
-            } else
-            {
-                // user_ is null (ERROR?)
+                return false;
             }
+
+            user = user_;
+            return true;
         }
 
         internal static void SaveProfil()

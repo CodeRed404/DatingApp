@@ -13,19 +13,33 @@ namespace DatingApp.ViewModels.Interfaces
         }
 
         // Called when "Anmelden" is pressed. Return true if login sucessfull, false otherwise
-        public static void Login(string username, string password) // change return type to void
+        public static void Login(string username, string password)
         {
-            Models.Profiles.Profil? profil = Services.Sqlite.LoadProfile(username);
+            if (username != username.ToLower())
+            {
+                DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer("username need to be in low characters");
+                return;
+            }
+            Models.Profiles.Profile? profil = Services.Sqlite.LoadProfile(username);
 
             if (profil == null)
             {
-                DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer("user not found, maybe mistyped or register a new account. (usernames are only in small characters!)");
+                DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer("user not found, maybe mistyped or register a new account.");
+                return;
             }
 
             if (Models.Auth.Password.Verify(password, profil.m_password.m_password_salt_hash))
             {
-
+                if (Models.Manager.LoadProfil(username))
+                {
+                    ViewModels.Interfaces.MainPage.ShowHomeNoLogin();
+                    return;
+                }
+                DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer("Could not load profil, try closing and opening fixie.");
+                return;
             }
+            DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer("Wrong password");
+            return;
         }
 
         private static void DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer(string error)
