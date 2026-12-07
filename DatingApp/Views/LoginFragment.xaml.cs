@@ -24,6 +24,9 @@ public sealed partial class LoginFragment : FragmentPage
     {
         InitializeComponent();
         Interface.Init();
+
+        Interface.SetShowErrMsgHandler((obj, message) => ShowErrorMessage(message));
+        Interface.SetHideErrMsgHandler((obj, e) => HideErrorMessage());
     }
 
     private void ButtonLoginClick(object sender, RoutedEventArgs e)
@@ -34,5 +37,16 @@ public sealed partial class LoginFragment : FragmentPage
     private void ButtonRegister(object sender, RoutedEventArgs e)
     {
         //DatingApp.ViewModels.Interfaces.MainPage.ShowHomeNoLogin();
+    }
+
+    private void ShowErrorMessage(string errMessage)
+    {
+        ErrorTextBlock.Text = errMessage;
+        ErrorTextBlock.Visibility = Visibility.Visible;
+    }
+
+    private void HideErrorMessage()
+    {
+        ErrorTextBlock.Visibility = Visibility.Collapsed;        
     }
 }
