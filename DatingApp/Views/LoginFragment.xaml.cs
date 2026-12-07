@@ -41,12 +41,12 @@ public sealed partial class LoginFragment : FragmentPage
 
     private void ShowErrorMessage(string errMessage)
     {
-        ErrorTextBlock.Text = errMessage;
-        ErrorTextBlock.Visibility = Visibility.Visible;
+        ErrorText.Text = errMessage;
+        ErrorText.Visibility = Visibility.Visible;
     }
 
     private void HideErrorMessage()
     {
-        ErrorTextBlock.Visibility = Visibility.Collapsed;        
+        ErrorText.Visibility = Visibility.Collapsed;        
     }
 }
