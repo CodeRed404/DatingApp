@@ -178,6 +178,10 @@ namespace DatingApp
                 case UiEvents.MV_SETTINGS:
                     NavigateBarTo(typeof(SettingsFragment));
                     break;
+
+                case UiEvents.LOGIN_MV_REGISTER:
+                    //GetNavBarItem(typeo)
+                    break;
             }
         }
     }

@@ -15,7 +15,8 @@ namespace DatingApp.Views
             MV_MESSAGES,
             MV_DATES,
             MV_PROFILE,
-            MV_SETTINGS
+            MV_SETTINGS,
+            LOGIN_MV_REGISTER
         }
     }
 }
