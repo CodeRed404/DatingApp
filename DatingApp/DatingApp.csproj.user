@@ -15,7 +15,7 @@
     <Page Update="Views\RegisterFragment.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Views\LoginPage.xaml">
+    <Page Update="Views\LoginFragment.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Views\SettingsFragment.xaml">

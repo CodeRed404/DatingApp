@@ -24,5 +24,10 @@ namespace DatingApp.Views
             InitializeComponent();
             Interface.Init();
         }
+
+        private void ButtonExploreClick(object sender, RoutedEventArgs e)
+        {
+            SendEvent(UiGlobals.Events.MV_HOME);
+        }
     }
 }

@@ -7,13 +7,22 @@ namespace DatingApp.Models.Auth
 {
     internal class Password
     {
-        internal string passwordHash { get; private set; } = string.Empty;
+        /// <summary>
+        /// salt + hashed password
+        /// </summary>
+        internal string m_password_salt_hash { get; private set; } = string.Empty;
 
 
         #region CONSTRUCTORS
-        internal Password(string password)
+        internal Password(string password, bool isHash = false)
         {
-            passwordHash = Hash(password);
+            if (!isHash)
+            {
+                m_password_salt_hash = Hash(password);
+            } else
+            {
+                m_password_salt_hash = password;
+            }
         }
         #endregion
 
@@ -35,14 +44,23 @@ namespace DatingApp.Models.Auth
         static readonly int HASH_SIZE = 32; // in bytes
         static readonly int ITERATIONS = 600_000;
 
-        static string Hash(string password)
+        /// <summary>
+        /// Returns your password in hashed format
+        /// </summary>
+        internal static string Hash(string password)
         {
             byte[] salt = RandomNumberGenerator.GetBytes(SALT_SIZE);
             byte[] hash = Rfc2898DeriveBytes.Pbkdf2(password, salt, ITERATIONS, HashAlgorithmName.SHA256, HASH_SIZE);
             return Convert.ToBase64String(salt) + "." + Convert.ToBase64String(hash);
         }
 
-        static bool Verify(string password, string stored)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="password">input password (not hashed (just the password))</param>
+        /// <param name="stored">stored user password (salt + hashed password)</param>
+        /// <returns></returns>
+        internal static bool Verify(string password, string stored)
         {
             string[] stored_parts = stored.Split('.');
             byte[] salt = Convert.FromBase64String(stored_parts[0]);
