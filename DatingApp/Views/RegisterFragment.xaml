@@ -14,12 +14,12 @@
                 <TextBlock Text="Konto erstellen" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
 
                 <TextBox x:Name="UsernameBox" Header="Username" PlaceholderText="@beispiel"/>
-                <TextBox x:Name="VornameBox" Header="Vorname" PlaceholderText="Vorname"/>
-                <TextBox x:Name="NachnameBox" Header="Nachname" PlaceholderText="Nachname"/>
+                <TextBox x:Name="FirstnameBox" Header="Vorname" PlaceholderText="Vorname"/>
+                <TextBox x:Name="LastNameBox" Header="Nachname" PlaceholderText="Nachname"/>
 
-                <NumberBox x:Name="AlterBox" Header="Alter" PlaceholderText="18" Minimum="18" Maximum="99" SpinButtonPlacementMode="Inline"/>
+                <NumberBox x:Name="AgeBox" Header="Alter" PlaceholderText="18" Minimum="18" Maximum="99" SpinButtonPlacementMode="Inline"/>
 
-                <TextBox x:Name="StrasseBox" Header="Straße und Hausnummer" PlaceholderText="Musterstraße 1"/>
+                <TextBox x:Name="StreetBox" Header="Straße und Hausnummer" PlaceholderText="Musterstraße 1"/>
 
                 <Grid ColumnSpacing="10">
                     <Grid.ColumnDefinitions>
@@ -28,17 +28,21 @@
                     </Grid.ColumnDefinitions>
                     <TextBox Grid.Column="0" x:Name="PlzBox" Header="PLZ" PlaceholderText="51465" MaxLength="5"/>
                     <TextBox Grid.Column="1" x:Name="OrtBox" Header="Ort" PlaceholderText="Bergisch Gladbach"/>
+                </Grid>
 
-                    
-                    <PasswordBox x:Name="PasswortBox" Header="Passwort" PlaceholderText="Passwort"/>
+                <PasswordBox x:Name="PasswordBox" Header="Passwort" PlaceholderText="Passwort"/>
 
-                    <Button x:Name="RegistrierenButton" Content="Registrieren" HorizontalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}"/>
+                    <Button x:Name="RegisterButton" Content="Registrieren" HorizontalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}"/>
+                    <TextBlock x:Name="ErrorText" Text="" Foreground="Red" Visibility="Collapsed" TextWrapping="Wrap"/>
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="5">
                         <TextBlock Text="Schon ein Konto?" VerticalAlignment="Center"/>
                         <HyperlinkButton Content="Anmelden"/>
-                    </StackPanel>
-                </Grid>
+
+                </StackPanel>
+                
+
+
             </StackPanel>
         </ScrollViewer>
 

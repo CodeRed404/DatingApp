@@ -14,15 +14,19 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Text="Deine Matches" FontSize="24" HorizontalAlignment="Center" Margin="0,20,0,20"/>
 
+        <!-- Überschrift -->
+        <TextBlock Grid.Row="0" Text="Deine Matches" FontSize="24" HorizontalAlignment="Center" Margin="0,20,0,20"/>
+        
+        <!-- Drei Personen -->
         <Grid Grid.Row="1" Margin="20">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-
+            
+            <!-- Person 1 -->
             <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10" Padding="20">
                 <Grid>
 
@@ -42,7 +46,8 @@
 
                 </Grid>
             </Border>
-
+            
+            <!-- Person 2 -->
             <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10" Padding="20">
                 <Grid>
 
@@ -62,6 +67,8 @@
 
                 </Grid>
             </Border>
+            
+            <!-- Person 3 -->
 
             <Border Grid.Column="2" BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10" Padding="20">
                 <Grid>
@@ -85,7 +92,8 @@
 
            
         </Grid>
-
+        
+        <!-- Button unten -->
         <Button Grid.Row="2" Content="Weitere Matches entdecken >" HorizontalAlignment="Center" Margin="0,10,0,20" Click="ButtonExploreClick"/>
 
     </Grid>
