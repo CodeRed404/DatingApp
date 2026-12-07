@@ -36,3 +36,17 @@ namespace DatingApp
         }
     }
 }
+
+public class TestChat
+{
+    public string Name { get; set; }
+    public string LetzteNachricht { get; set; }
+    public string Uhrzeit { get; set; }
+}
+
+public class TestNachricht
+{
+    public string Text { get; set; }
+    public string Uhrzeit { get; set; }
+    public bool IstMeine { get; set; }
+}

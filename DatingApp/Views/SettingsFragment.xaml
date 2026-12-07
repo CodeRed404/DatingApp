@@ -20,7 +20,6 @@
                 <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Padding="20">
                     <StackPanel Spacing="10">
                         <TextBlock Text="Konto &amp; Sicherheit" FontWeight="Bold"/>
-                        <Button Content="E-Mail Adresse" HorizontalAlignment="Stretch"/>
                         <Button Content="Passwort ändern" HorizontalAlignment="Stretch"/>
                         <Button Content="Konto löschen" HorizontalAlignment="Stretch"/>
                     </StackPanel>
