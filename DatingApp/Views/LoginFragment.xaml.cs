@@ -36,7 +36,7 @@ public sealed partial class LoginFragment : FragmentPage
 
     private void ButtonRegister(object sender, RoutedEventArgs e)
     {
-        //DatingApp.ViewModels.Interfaces.MainPage.ShowHomeNoLogin();
+        SendEvent(UiGlobals.Events.MV_REGISTER);
     }
 
     private void ShowErrorMessage(string errMessage)
