@@ -7,6 +7,22 @@ namespace DatingApp.ViewModels.Interfaces
 {
     class LoginFragment
     {
+        private static event EventHandler<string>? m_showErrMsgHandler;
+        private static event EventHandler? m_hideErrMsgHandler;
+
+        // For internal use only!
+        public static void SetShowErrMsgHandler(EventHandler<string>? handler)
+        {
+            m_showErrMsgHandler = handler;
+        }
+
+        // For internal use only!
+        public static void SetHideErrMsgHandler(EventHandler? handler)
+        {
+            m_hideErrMsgHandler = handler;
+        }
+
+
         public static void Init()
         {
             Debug.WriteLine("LoginFragment");
@@ -45,6 +61,16 @@ namespace DatingApp.ViewModels.Interfaces
         private static void DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer(string error)
         {
             // (Vermutlich:?) Content vom Textbox auf error aendern
+        }
+
+        private static void ShowErrorMessage(string message)
+        {
+            m_showErrMsgHandler?.Invoke(null, message);
+        }
+
+        private static void HideErrorMessage()
+        {
+            m_hideErrMsgHandler?.Invoke(null, EventArgs.Empty);
         }
     }
 }
