@@ -70,6 +70,13 @@
                         <ImageIcon Source="/Assets/Ui/Icons/Profile.svg"/>
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+
+                <!-- Hidden per default -->
+                <NavigationViewItem Tag="DatingApp.Views.RegisterFragment" Content="Register" Visibility="Collapsed">
+                    <NavigationViewItem.Icon>
+                        <ImageIcon Source="/Assets/Ui/Icons/Profile.svg"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
             </NavigationView.MenuItems>
 
             <!-- Bottom left buttons-->
