@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
@@ -31,36 +33,45 @@ namespace DatingApp.ViewModels.Interfaces
         // Called when "Anmelden" is pressed. Return true if login sucessfull, false otherwise
         public static void Login(string username, string password)
         {
-            if (username != username.ToLower())
+            HideErrorMessage();
+
+            if (username == string.Empty)
             {
-                DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer("username need to be in low characters");
+                ShowErrorMessage("Type your username in.");
                 return;
             }
+            if (username != username.ToLower())
+            {
+                ShowErrorMessage("Username need to be in low characters.");
+                return;
+            }
+            // Hmm, evenuell noch aendern (Also ans Ende packen (das Laden)), weil der ganze Profil erst geladen werden sollte wenn auch das Passwort richtig ist, für Sicherheit
             Models.Profiles.Profile? profil = Services.Sqlite.LoadProfile(username);
 
             if (profil == null)
             {
-                DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer("user not found, maybe mistyped or register a new account.");
+                ShowErrorMessage("User not found, maybe mistyped. Or register a new account.");
                 return;
             }
 
-            if (Models.Auth.Password.Verify(password, profil.m_password.m_password_salt_hash))
+            if (!Models.Auth.Password.Verify(password, profil.m_password.m_password_salt_hash))
             {
-                if (Models.Manager.LoadProfil(username))
+                if (password == string.Empty)
                 {
-                    ViewModels.Interfaces.MainPage.ShowHomeNoLogin();
+                    ShowErrorMessage("Enter a password...");
                     return;
                 }
-                DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer("Could not load profil, try closing and opening fixie.");
+                ShowErrorMessage("Wrong password...");
                 return;
             }
-            DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer("Wrong password");
-            return;
-        }
 
-        private static void DieseFunktionIstDafuerDaUmDenUserDenFehlerAnzeigenUndSieIstNurDaBisKussKussDieEchteFunktionMachtAlsoNurTemoraer(string error)
-        {
-            // (Vermutlich:?) Content vom Textbox auf error aendern
+            if (Models.Manager.LoadProfile(username))
+            {
+                ViewModels.Interfaces.MainPage.ShowHomeNoLogin();
+                return;
+            }
+            ShowErrorMessage("Could not load profil, try closing and opening fixie.");
+            return;
         }
 
         private static void ShowErrorMessage(string message)
@@ -68,7 +79,7 @@ namespace DatingApp.ViewModels.Interfaces
             m_showErrMsgHandler?.Invoke(null, message);
         }
 
-        private static void HideErrorMessage(string message)
+        private static void HideErrorMessage()
         {
             m_hideErrMsgHandler?.Invoke(null, EventArgs.Empty);
         }

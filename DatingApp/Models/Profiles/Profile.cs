@@ -339,7 +339,7 @@ namespace DatingApp.Models.Profiles
         }
 
         // PLACE OF RESIDENCE DISTANCE ------------------------------------------------------------------------------------------
-        private static double Km(double p1_lat, double p1_lon, double p2_lat, double p2_lon)
+        private static double GetKm(double p1_lat, double p1_lon, double p2_lat, double p2_lon)
         {
             double km = 0;
 
@@ -356,7 +356,7 @@ namespace DatingApp.Models.Profiles
         {
             float adressMatch = 0.0f;
 
-            double distance = Km(p1_lat, p1_lon, p2_lat, p2_lon);
+            double distance = GetKm(p1_lat, p1_lon, p2_lat, p2_lon);
 
             if (distance < 5)
             {
