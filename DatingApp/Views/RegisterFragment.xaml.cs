@@ -13,18 +13,43 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+using Interface = DatingApp.ViewModels.Interfaces.RegisterFragment;
 
 namespace DatingApp.Views;
 
 /// <summary>
 /// An empty page that can be used on its own or navigated to within a Frame.
 /// </summary>
-public sealed partial class RegisterFragment : Page
+public sealed partial class RegisterFragment : FragmentPage
 {
     public RegisterFragment()
     {
         InitializeComponent();
+        Interface.Init();
+
+        Interface.SetShowErrMsgHandler((obj, message) => ShowErrorMessage(message));
+        Interface.SetHideErrMsgHandler((obj, e) => HideErrorMessage());
+    }
+
+    private void ButtonLoginClick(object sender, RoutedEventArgs e)
+    {
+        SendEvent(UiGlobals.Events.MV_LOGIN);
+    }
+
+    private void ButtonRegisterClick(object sender, RoutedEventArgs e)
+    {
+        Interface.ButtonRegisterClick(UsernameBox.Text, FirstnameBox.Text, LastNameBox.Text, AgeBox.Text,
+            StreetBox.Text, PostalCodeBox.Text, CityBox.Text, PasswordBox.Password);
+    }
+
+    private void ShowErrorMessage(string errMessage)
+    {
+        ErrorText.Text = errMessage;
+        ErrorText.Visibility = Visibility.Visible;
+    }
+
+    private void HideErrorMessage()
+    {
+        ErrorText.Visibility = Visibility.Collapsed;
     }
 }

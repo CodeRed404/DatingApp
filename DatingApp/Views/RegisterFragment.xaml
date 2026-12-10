@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Page
+<local:FragmentPage
     x:Class="DatingApp.Views.RegisterFragment"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -26,18 +26,18 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="2*"/>
                     </Grid.ColumnDefinitions>
-                    <TextBox Grid.Column="0" x:Name="PlzBox" Header="PLZ" PlaceholderText="51465" MaxLength="5"/>
-                    <TextBox Grid.Column="1" x:Name="OrtBox" Header="Ort" PlaceholderText="Bergisch Gladbach"/>
+                    <TextBox Grid.Column="0" x:Name="PostalCodeBox" Header="PLZ" PlaceholderText="51465" MaxLength="5"/>
+                    <TextBox Grid.Column="1" x:Name="CityBox" Header="Ort" PlaceholderText="Bergisch Gladbach"/>
                 </Grid>
 
                 <PasswordBox x:Name="PasswordBox" Header="Passwort" PlaceholderText="Passwort"/>
 
-                    <Button x:Name="RegisterButton" Content="Registrieren" HorizontalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}"/>
+                <Button x:Name="RegisterButton" Content="Registrieren" HorizontalAlignment="Stretch" Style="{StaticResource AccentButtonStyle}" Click="ButtonRegisterClick"/>
                     <TextBlock x:Name="ErrorText" Text="" Foreground="Red" Visibility="Collapsed" TextWrapping="Wrap"/>
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="5">
                         <TextBlock Text="Schon ein Konto?" VerticalAlignment="Center"/>
-                        <HyperlinkButton Content="Anmelden"/>
+                    <HyperlinkButton Content="Anmelden" Click="ButtonLoginClick"/>
 
                 </StackPanel>
                 
@@ -47,4 +47,4 @@
         </ScrollViewer>
 
     </Grid>
-</Page>
+</local:FragmentPage>

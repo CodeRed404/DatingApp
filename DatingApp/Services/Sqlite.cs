@@ -326,7 +326,7 @@ namespace DatingApp.Services
             }
         }
 
-        public static Models.Profiles.Profile? LoadProfile(string profileUsername)
+        public static Profile? LoadProfile(string profileUsername)
         {
             // TODO: Find some way to handle exceptions
 
@@ -435,7 +435,7 @@ namespace DatingApp.Services
                     houseNumber = reader.GetString(16)
                 };
 
-                prof = new Models.Profiles.Profile(
+                prof = new Profile(
                     reader.GetString(0), reader.GetString(1), reader.GetString(2), (uint)reader.GetInt32(3),
                     (COLOR)reader.GetInt32(4), profInterests, profHobbies, profMusicTastes,
                     reader.GetFloat(5), reader.GetBoolean(6), reader.GetFloat(7), reader.GetBoolean(8), reader.GetFloat(9),
@@ -449,7 +449,5 @@ namespace DatingApp.Services
 
             return prof;
         }
-
-        //public static 
     }
 }
