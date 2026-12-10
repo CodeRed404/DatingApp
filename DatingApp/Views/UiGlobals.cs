@@ -16,7 +16,9 @@ namespace DatingApp.Views
             MV_DATES,
             MV_PROFILE,
             MV_SETTINGS,
-            LOGIN_MV_REGISTER
+            MV_LOGIN,
+            MV_REGISTER,
+            MV_HOME_AL // Home after login / registration
         }
     }
 }

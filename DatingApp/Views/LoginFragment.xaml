@@ -20,7 +20,6 @@
             <Button Content="Anmelden" HorizontalAlignment="Stretch" Click="ButtonLoginClick" />
             
             <!-- Invisible per default -->
-            
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="5"/>
             <HyperlinkButton Content="Registrieren" Click="ButtonRegister"/>
         </StackPanel>

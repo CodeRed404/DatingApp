@@ -19,38 +19,13 @@ namespace DatingApp
             Interface.Init();
 
             // Set event handlers
-            Interface.SetShowLoginHandler((obj, e) => ShowLogin());
-            Interface.SetShowHomeNormalHandler((obj, e) => ShowHomeNormal());
+            Interface.SetShowLoginHandler((obj, e) => SendEvent(UiEvents.MV_LOGIN));
+            Interface.SetShowHomeNormalHandler((obj, e) => SendEvent(UiEvents.MV_HOME_AL));
 
             // NavigateBarTo(typeof(HomeFragment));
             // NavBarDisableAllBut(typeof(ProfileFragment));
             //ShowLogin();
             Interface.ShowLogin();
-        }
-
-
-        private void ShowLogin()
-        {
-            // We want to show loginFragment instead of ProfileFragment
-            GetNavBarItem(typeof(ProfileFragment))?.Visibility = Visibility.Collapsed;
-            NavBarDisableAll();
-
-            var loginFrag = GetNavBarItem(typeof(LoginFragment));
-            loginFrag?.Visibility = Visibility.Visible;
-            loginFrag?.IsEnabled = true;
-
-            NavigateBarTo(typeof(LoginFragment));
-        }
-
-        // Disable login fragment and show normal ui & switch to HomeFragment
-        private void ShowHomeNormal()
-        {
-            NavBarEnableAll();
-
-            GetNavBarItem(typeof(LoginFragment))?.Visibility = Visibility.Collapsed;
-            GetNavBarItem(typeof(ProfileFragment))?.Visibility = Visibility.Visible;
-
-            NavigateBarTo(typeof(HomeFragment));
         }
 
         private NavigationViewItem? GetNavBarItem(Type tag)
@@ -146,6 +121,11 @@ namespace DatingApp
             MainNavBar.IsPaneOpen = !MainNavBar.IsPaneOpen;
         }
 
+        private void SendEvent(UiEvents uiEvents)
+        {
+            EventReceiver(null, uiEvents);
+        }
+
         public void EventReceiver(object? obj, UiEvents uiEvent)
         {
             switch (uiEvent)
@@ -179,8 +159,43 @@ namespace DatingApp
                     NavigateBarTo(typeof(SettingsFragment));
                     break;
 
-                case UiEvents.LOGIN_MV_REGISTER:
-                    //GetNavBarItem(typeo)
+                case UiEvents.MV_LOGIN:
+                    // We want to show loginFragment instead of RegisterFragment or LoginFragment
+                    GetNavBarItem(typeof(ProfileFragment))?.Visibility = Visibility.Collapsed;
+                    GetNavBarItem(typeof(RegisterFragment))?.Visibility = Visibility.Collapsed;
+
+                    NavBarDisableAll();
+
+                    var loginFrag = GetNavBarItem(typeof(LoginFragment));
+                    loginFrag?.Visibility = Visibility.Visible;
+                    loginFrag?.IsEnabled = true;
+
+                    NavigateBarTo(typeof(LoginFragment));
+                    break;
+
+                case UiEvents.MV_REGISTER:
+                    // We want to show RegisterFragment instead of LoginFragment or ProfileFragment
+                    GetNavBarItem(typeof(ProfileFragment))?.Visibility = Visibility.Collapsed;
+                    GetNavBarItem(typeof(LoginFragment))?.Visibility = Visibility.Collapsed;
+
+                    NavBarDisableAll();
+
+                    var regFrag = GetNavBarItem(typeof(RegisterFragment));
+                    regFrag?.Visibility = Visibility.Visible;
+                    regFrag?.IsEnabled = true;
+
+                    NavigateBarTo(typeof(RegisterFragment));
+                    break;
+
+                // Move to HomeFragment after login or registration
+                case UiEvents.MV_HOME_AL:
+                    NavBarEnableAll();
+
+                    GetNavBarItem(typeof(LoginFragment))?.Visibility = Visibility.Collapsed;
+                    GetNavBarItem(typeof(RegisterFragment))?.Visibility = Visibility.Collapsed;
+
+                    GetNavBarItem(typeof(ProfileFragment))?.Visibility = Visibility.Visible;
+                    NavigateBarTo(typeof(HomeFragment));
                     break;
             }
         }
