@@ -28,15 +28,15 @@
                 </Border>
                 
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <TextBlock Text="Merle, 18" FontSize="24"/>
+                    <TextBlock x:Name="ShortInfoTextBlock" FontSize="24"/>
                     
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <ImageIcon Source="/Assets/Ui/Icons/map-pin.svg" Width="16" Height="16"/>
-                        <TextBlock Text="5 km entfernt"/>
+                        <TextBlock x:Name="DistanceTextBlock"/>
                     </StackPanel>
                     
                     <TextBlock Text="Über mich:" FontWeight="Bold" Margin="0,20,0,0"/>
-                    <TextBlock Text="Hier steht der Text" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="InfoTextBlock" TextWrapping="Wrap"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20" Margin="0,20,0,0">

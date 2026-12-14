@@ -31,5 +31,15 @@ namespace DatingApp.ViewModels.Interfaces
         {
             
         }
+
+        private static void ShowErrorMessage(string message)
+        {
+            m_showErrMsgHandler?.Invoke(null, message);
+        }
+
+        private static void HideErrorMessage()
+        {
+            m_hideErrMsgHandler?.Invoke(null, EventArgs.Empty);
+        }
     }
 }
