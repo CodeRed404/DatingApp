@@ -25,10 +25,9 @@ public sealed partial class RegisterFragment : FragmentPage
     public RegisterFragment()
     {
         InitializeComponent();
-        Interface.Init();
-
         Interface.SetShowErrMsgHandler((obj, message) => ShowErrorMessage(message));
         Interface.SetHideErrMsgHandler((obj, e) => HideErrorMessage());
+        Interface.Init();
     }
 
     private void ButtonLoginClick(object sender, RoutedEventArgs e)
