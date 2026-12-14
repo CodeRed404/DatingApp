@@ -16,11 +16,11 @@ namespace DatingApp
         public MainPage()
         {
             InitializeComponent();
-            Interface.Init();
-
             // Set event handlers
             Interface.SetShowLoginHandler((obj, e) => SendEvent(UiEvents.MV_LOGIN));
             Interface.SetShowHomeNormalHandler((obj, e) => SendEvent(UiEvents.MV_HOME_AL));
+            Interface.Init();
+
 
             // NavigateBarTo(typeof(HomeFragment));
             // NavBarDisableAllBut(typeof(ProfileFragment));

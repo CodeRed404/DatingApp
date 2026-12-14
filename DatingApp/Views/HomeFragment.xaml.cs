@@ -22,7 +22,17 @@ namespace DatingApp.Views
         public HomeFragment()
         {
             InitializeComponent();
+            Interface.SetShowProfileEventHandler((obj, profile) =>
+                ShowProfile(profile.shortInfo, profile.distance, profile.info)
+            );
             Interface.Init();
+        }
+
+        private void ShowProfile(string shortInfo, string distance, string info)
+        {
+            ShortInfoTextBlock.Text = shortInfo;
+            DistanceTextBlock.Text = distance;
+            InfoTextBlock.Text = info;
         }
 
         private void ButtonDeclineClick(object sender, RoutedEventArgs e)
