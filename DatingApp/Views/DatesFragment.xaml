@@ -25,40 +25,38 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            
-            <!-- Person 1 -->
-            <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10" Padding="20">
-                <Grid>
 
+            <!-- Person 1 -->
+            <Border x:Name="LayoutFirst" Grid.Column="0" BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10" Padding="20" Visibility="Collapsed">
+                <Grid>
                     <ImageIcon Source="/Assets/Ui/Icons/Dates.svg" Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Top"/>
 
                     <StackPanel Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <PersonPicture Width="100" Height="100"/>
-                        <TextBlock Text="Merle, 18" FontSize="20" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="NameAgeTextblockFirst" FontSize="20" HorizontalAlignment="Center"/>
 
                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
-                            <Ellipse Width="8" Height="8" Fill="LightGreen" VerticalAlignment="Center"/>
-                            <TextBlock Text="Online"/>
+                            <Ellipse Width="8" Height="8" Fill="DarkRed" VerticalAlignment="Center"/>
+                            <TextBlock Text="Offline"/>
                         </StackPanel>
 
                         <Button Content="Nachricht" HorizontalAlignment="Center"/>
                     </StackPanel>
-
                 </Grid>
             </Border>
             
             <!-- Person 2 -->
-            <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10" Padding="20">
+            <Border x:Name="LayoutSecond" Grid.Column="1" BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10" Padding="20" Visibility="Collapsed">
                 <Grid>
 
                     <ImageIcon Source="/Assets/Ui/Icons/Dates.svg" Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Top"/>
 
                     <StackPanel Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <PersonPicture Width="100" Height="100"/>
-                        <TextBlock Text="Anna, 19" FontSize="20" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="NameAgeTextblockSecond" FontSize="20" HorizontalAlignment="Center"/>
 
                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
-                            <Ellipse Width="8" Height="8" Fill="LightGreen" VerticalAlignment="Center"/>
+                            <Ellipse Width="8" Height="8" Fill="DarkRed" VerticalAlignment="Center"/>
                             <TextBlock Text="Online"/>
                         </StackPanel>
 
@@ -70,17 +68,17 @@
             
             <!-- Person 3 -->
 
-            <Border Grid.Column="2" BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10" Padding="20">
+            <Border x:Name="LayoutThird" Grid.Column="2" BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Margin="10" Padding="20" Visibility="Collapsed">
                 <Grid>
 
                     <ImageIcon Source="/Assets/Ui/Icons/Dates.svg" Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Top"/>
 
                     <StackPanel Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <PersonPicture Width="100" Height="100"/>
-                        <TextBlock Text="Lena, 20" FontSize="20" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="NameAgeTextblockThird" FontSize="20" HorizontalAlignment="Center"/>
 
                         <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
-                            <Ellipse Width="8" Height="8" Fill="LightGreen" VerticalAlignment="Center"/>
+                            <Ellipse Width="8" Height="8" Fill="DarkRed" VerticalAlignment="Center"/>
                             <TextBlock Text="Online"/>
                         </StackPanel>
 
@@ -88,10 +86,10 @@
                     </StackPanel>
 
                 </Grid>
-            </Border> 
-
-           
+            </Border>
         </Grid>
+
+        <TextBlock x:Name="NoMatchesTextBlock" Grid.Row="1" Text="Noch keine Matches vorhanden" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         
         <!-- Button unten -->
         <Button Grid.Row="2" Content="Weitere Matches entdecken >" HorizontalAlignment="Center" Margin="0,10,0,20" Click="ButtonExploreClick"/>
