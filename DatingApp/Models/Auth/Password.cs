@@ -17,12 +17,9 @@ namespace DatingApp.Models.Auth
         internal Password(string password, bool isHash = false)
         {
             if (!isHash)
-            {
                 m_password_salt_hash = Hash(password);
-            } else
-            {
+            else
                 m_password_salt_hash = password;
-            }
         }
         #endregion
 

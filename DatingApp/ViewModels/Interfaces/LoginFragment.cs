@@ -4,6 +4,8 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
+using Windows.Media.Core;
+using Windows.Media.Playback;
 
 namespace DatingApp.ViewModels.Interfaces
 {
@@ -68,6 +70,9 @@ namespace DatingApp.ViewModels.Interfaces
             if (Models.Manager.LoadProfile(username))
             {
                 ViewModels.Interfaces.MainPage.ShowHomeNoLogin();
+                MediaPlayer player = new MediaPlayer();
+                player.Source = MediaSource.CreateFromUri(new Uri("ms-appx:///Assets/Sounds/login.mp3"));
+                player.Play();
                 return;
             }
             ShowErrorMessage("Could not load profil, try closing and opening fixie.");
