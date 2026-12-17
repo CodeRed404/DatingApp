@@ -19,7 +19,8 @@
 
                 <NumberBox x:Name="AgeBox" Header="Alter" PlaceholderText="18" Minimum="18" Maximum="99" SpinButtonPlacementMode="Inline"/>
 
-                <TextBox x:Name="StreetBox" Header="Straße und Hausnummer" PlaceholderText="Musterstraße 1"/>
+                <TextBox x:Name="StreetBox" Header="Straße" PlaceholderText="Musterstraße"/>
+                <NumberBox x:Name="HousenumberBox" Header="Hausnummer" PlaceholderText="Musternummer"/>
 
                 <Grid ColumnSpacing="10">
                     <Grid.ColumnDefinitions>
