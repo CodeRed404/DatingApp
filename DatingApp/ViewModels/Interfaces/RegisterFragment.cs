@@ -29,7 +29,7 @@ namespace DatingApp.ViewModels.Interfaces
         }
 
         public static void ButtonRegisterClick(string username, string firstName, string lastName, string age,
-            string streetAndHouseNumber, string postalCode, string city, string password)
+            string street, string houseNumber, string postalCode, string city, string password)
         {
             HideErrorMessage();
 
