@@ -13,6 +13,17 @@ namespace DatingApp.Services
 
         private static SqliteConnection m_dbConnection;
 
+        internal enum DATA
+        {
+            USERNAME,
+            FIRST_NAME,
+            LAST_NAME,
+            POSTAL_CODE,
+            CITY,
+            STREET,
+            PASSWORD_HASH,
+            HOUSE_NUMBER,
+        }
 
         static Sqlite()
         {
@@ -77,6 +88,8 @@ namespace DatingApp.Services
 
         private static void CreateTablesIfNotExists()
         {
+            // !!!!!!!!!!!!!!!!!!!!!!! NOCH AENDERN, ALSO DIE VALUE GROESSEN (SHEIKHO HAT EXTRA FUNKTION DAFUER GEMACHT UND ENUM) !!!!!!!!!!!!!!!!!!!!!!!!!!!
+
             SqliteCommand cmd = NewCommand();
 
             /*
@@ -84,13 +97,13 @@ namespace DatingApp.Services
              ------------------------------------
             */
             // 1:n relationship for ProfileAddress
-            cmd.CommandText = @"
+            cmd.CommandText = $@"
                 CREATE TABLE IF NOT EXISTS ProfileAddress (
                     idProfileAddress INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-                    postalCode VARCHAR(45) NOT NULL,
-                    city VARCHAR(45) NOT NULL,
-                    street VARCHAR(45) NOT NULL,
-                    houseNumber VARCHAR(45) NOT NULL,
+                    postalCode VARCHAR({GetDataMaxLenght(DATA.POSTAL_CODE)}) NOT NULL,
+                    city VARCHAR({GetDataMaxLenght(DATA.CITY)}) NOT NULL,
+                    street VARCHAR({GetDataMaxLenght(DATA.STREET)}) NOT NULL,
+                    houseNumber VARCHAR({GetDataMaxLenght(DATA.HOUSE_NUMBER)}) NOT NULL,
 
                     UNIQUE(postalCode, city, street, houseNumber)
                 );
@@ -98,11 +111,11 @@ namespace DatingApp.Services
             cmd.ExecuteNonQuery();
 
             // Main Profiles table
-            cmd.CommandText = @"
+            cmd.CommandText = $@"
                 CREATE TABLE IF NOT EXISTS Profiles (
-                    idUsername VARCHAR(45) PRIMARY KEY NOT NULL,
-                    firstName VARCHAR(25),
-                    lastName VARCHAR(25),
+                    idUsername VARCHAR({GetDataMaxLenght(DATA.USERNAME)}) PRIMARY KEY NOT NULL,
+                    firstName VARCHAR({GetDataMaxLenght(DATA.FIRST_NAME)}),
+                    lastName VARCHAR({GetDataMaxLenght(DATA.LAST_NAME)}),
                     age INT,
                     favouriteColor INT,
                     humor FLOAT,
@@ -114,7 +127,7 @@ namespace DatingApp.Services
                     partnerSportyWish FLOAT,
                     partnerSportyNoMatters BOOLEAN,
                     ProfileAddress_idProfileAddress INT NOT NULL,
-                    password_passwordHash VARCHAR(48) NOT NULL,
+                    password_passwordHash VARCHAR({GetDataMaxLenght(DATA.PASSWORD_HASH)}) NOT NULL,
 
                     FOREIGN KEY (ProfileAddress_idProfileAddress)
                         REFERENCES ProfileAddress(idProfileAddress)
@@ -126,9 +139,9 @@ namespace DatingApp.Services
 
             // m:n relation list tables
             // Delete relation if Profile gets deleted
-            cmd.CommandText = @"
+            cmd.CommandText = $@"
                 CREATE TABLE IF NOT EXISTS ProfileInterests (
-                    Profiles_idUsername VARCHAR(50) NOT NULL,
+                    Profiles_idUsername VARCHAR({GetDataMaxLenght(DATA.USERNAME)}) NOT NULL,
                     Interest INT NOT NULL,
 
                     PRIMARY KEY (Profiles_idUsername, Interest),
@@ -140,9 +153,9 @@ namespace DatingApp.Services
             cmd.ExecuteNonQuery();
 
             // Delete relation if Profile gets deleted
-            cmd.CommandText = @"
+            cmd.CommandText = $@"
                 CREATE TABLE IF NOT EXISTS ProfileHobbies (
-                    Profiles_idUsername VARCHAR(50) NOT NULL,
+                    Profiles_idUsername VARCHAR({GetDataMaxLenght(DATA.USERNAME)}) NOT NULL,
                     Hobby INT NOT NULL,
 
                     PRIMARY KEY (Profiles_idUsername, Hobby),
@@ -154,9 +167,9 @@ namespace DatingApp.Services
             cmd.ExecuteNonQuery();
 
             // Delete relation if Profile gets deleted
-            cmd.CommandText = @"
+            cmd.CommandText = $@"
                 CREATE TABLE IF NOT EXISTS ProfileMusicTastes (
-                    Profiles_idUsername VARCHAR(50) NOT NULL,
+                    Profiles_idUsername VARCHAR({GetDataMaxLenght(DATA.USERNAME)}) NOT NULL,
                     MusicTaste INT NOT NULL,
 
                     PRIMARY KEY (Profiles_idUsername, MusicTaste),
@@ -448,6 +461,31 @@ namespace DatingApp.Services
             if (prof == null) return null;
 
             return prof;
+        }
+
+        public static int GetDataMaxLenght(DATA dataType)
+        {
+            switch (dataType)
+            {
+                case DATA.USERNAME:
+                    return 45;
+                case DATA.FIRST_NAME:
+                    return 25;
+                case DATA.LAST_NAME:
+                    return 25;
+                case DATA.POSTAL_CODE:
+                    return 45;
+                case DATA.CITY:
+                    return 45;
+                case DATA.STREET:
+                    return 45;
+                case DATA.HOUSE_NUMBER:
+                    return 45;
+                case DATA.PASSWORD_HASH:
+                    return 48;
+                default:
+                    return -1;
+            }
         }
     }
 }
