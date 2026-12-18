@@ -188,9 +188,10 @@ namespace DatingApp.Services
 
         public static void temp()
         {
+            LoadProfilesAll();
         }
 
-        public static void SaveProfile(Models.Profiles.Profile prof)
+        public static void SaveProfile(Profile prof)
         {
             // TODO: Find some way to handle exceptions
             SqliteCommand insert = NewCommand();
@@ -461,6 +462,37 @@ namespace DatingApp.Services
             if (prof == null) return null;
 
             return prof;
+        }
+
+
+        public static List<Profile> LoadProfilesAll()
+        {
+            SqliteCommand select = NewCommand();
+            SqliteDataReader reader;
+
+            List<Profile> profiles = new();
+
+            select.CommandText = @"
+                SELECT
+                    idUsername
+                FROM
+                    Profiles;
+            ";
+
+            select.ExecuteNonQuery();
+            reader = select.ExecuteReader();
+
+            Profile prof;
+            // For every profile in db
+            while (reader.Read())
+            {
+                prof = LoadProfile(reader.GetString(0));
+                if (prof != null)
+                    profiles.Add(prof);
+            }
+
+
+            return profiles;
         }
 
         public static int GetDataMaxLenght(DATA dataType)
