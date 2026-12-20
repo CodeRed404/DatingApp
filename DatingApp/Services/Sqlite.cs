@@ -129,6 +129,8 @@ namespace DatingApp.Services
                     partnerSportyNoMatters BOOLEAN,
                     ProfileAddress_idProfileAddress INT NOT NULL,
                     password_passwordHash VARCHAR({GetDataMaxLenght(DATA.PASSWORD_HASH)}) NOT NULL,
+                    lat DOUBLE,
+                    lon DOUBLE,
 
                     FOREIGN KEY (ProfileAddress_idProfileAddress)
                         REFERENCES ProfileAddress(idProfileAddress)
@@ -245,12 +247,12 @@ namespace DatingApp.Services
                     idUsername, male, firstName, lastName, age, favouriteColor, humor,
                     isSmoker, smokingHate, hasPets, petsHate, sporty, partnerSportyWish,
                     partnerSportyNoMatters, ProfileAddress_idProfileAddress,
-                    password_passwordHash
+                    password_passwordHash, lat, lon
                 ) VALUES (
                     @idUsername,@male, @firstName, @lastName, @age, @favouriteColor, @humor,
                     @isSmoker, @smokingHate, @hasPets, @petsHate, @sporty, @partnerSportyWish,
                     @partnerSportyNoMatters, @ProfileAddress_idProfileAddress,
-                    @password_passwordHash
+                    @password_passwordHash, @lat, @lon
                 );
             ";
 
@@ -272,6 +274,9 @@ namespace DatingApp.Services
             insert.Parameters.AddWithValue("@partnerSportyNoMatters", prof.m_partner_sporty_not_matters);
             insert.Parameters.AddWithValue("@ProfileAddress_idProfileAddress", addrId);
             insert.Parameters.AddWithValue("@password_passwordHash", prof.m_password.m_password_salt_hash);
+
+            insert.Parameters.AddWithValue("@lat", prof.m_lat);
+            insert.Parameters.AddWithValue("@lon", prof.m_lon);
 
             insert.ExecuteNonQuery();
 
@@ -424,7 +429,7 @@ namespace DatingApp.Services
                     idUsername, male, firstName, lastName, age, favouriteColor, humor,
                     isSmoker, smokingHate, hasPets, petsHate, sporty, partnerSportyWish,
                     partnerSportyNoMatters, a.postalCode, a.city,
-                    a.street, a.houseNumber, password_passwordHash
+                    a.street, a.houseNumber, password_passwordHash, lat, lon
                 FROM
                     Profiles
                 JOIN
@@ -458,6 +463,9 @@ namespace DatingApp.Services
                     reader.GetFloat(11), reader.GetFloat(12), reader.GetBoolean(13), profAddress,
                     new (reader.GetString(18), true)
                 );
+
+                prof.m_lat = reader.GetDouble(19);
+                prof.m_lon = reader.GetDouble(20);
             }
             reader.Close();
 
