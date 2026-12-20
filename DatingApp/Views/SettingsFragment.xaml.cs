@@ -106,8 +106,13 @@ namespace DatingApp.Views
             var result = await dialog.ShowAsync();
             if (result == ContentDialogResult.Primary)
             {
-                // Code der anderen: Konto löschen
+                Interface.DeleteProfile();
             }
+        }
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            Interface.Logout();
         }
     }
 }

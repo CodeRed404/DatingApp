@@ -13,7 +13,7 @@ namespace DatingApp.Models
             internal string info;
         }
         
-        private static Profiles.Profile? m_user = null;
+        internal static Profiles.Profile? m_user = null;
         private static List<Profiles.Profile> m_suggestionProfiles = new();
         private static int m_currentSuggestedProfilIndex = 0;
         private static Profiles.Profile.MatchInfo m_currentSuggestedProfilMatchInfo = new();
@@ -22,6 +22,12 @@ namespace DatingApp.Models
 
         internal static Profiles.Profile[] m_likedProfiles { get; private set; } = new Profiles.Profile[3];
         private static byte m_lastSavedLikedProfilAt = 2;
+
+        internal static void Logout()
+        {
+            m_user = null;
+            ViewModels.Interfaces.MainPage.ShowLogin();
+        }
 
         internal static async Task<bool> LoadProfile(string username)
         {

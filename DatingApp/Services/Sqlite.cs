@@ -475,6 +475,19 @@ namespace DatingApp.Services
         }
 
 
+        public static void DeleteProfile(string profileUsername)
+        {
+            SqliteCommand select = NewCommand();
+            select.CommandText = @"
+                DELETE FROM Profiles
+                WHERE idUsername == @profileUsername
+            ";
+
+            select.Parameters.AddWithValue("@profileUsername", profileUsername);
+            select.ExecuteNonQuery();
+        }
+
+
         public static List<Profile> LoadProfilesAll()
         {
             SqliteCommand select = NewCommand();
