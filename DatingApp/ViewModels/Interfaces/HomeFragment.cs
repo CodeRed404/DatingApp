@@ -36,29 +36,35 @@ namespace DatingApp.ViewModels.Interfaces
         public static void Init()
         {
             Debug.WriteLine("HomeFragment");
+            UpdatePartner();
         }
 
-        public static void ShowProfile(string shortInfo, string distance, string info)
+        public static void ShowProfile(Models.Manager.ProfileInfo pInfo)
         {
-            m_showProfileEventHandler?.Invoke(null, new ProfileEventArgs(shortInfo, distance, info));
+            m_showProfileEventHandler?.Invoke(null, new ProfileEventArgs(pInfo.shortInfo, pInfo.distance, pInfo.info));
         }
 
         // X button on the left
         public static void ButtonDeclineClick()
         {
-            
+            UpdatePartner();
         }
 
         // Hearth button in the middle
         public static void ButtonDateClick()
         {
-
+            UpdatePartner();
         }
 
         // Back button on the right
         public static void ButtonBackClick()
         {
+            UpdatePartner();
+        }
 
+        private static void UpdatePartner()
+        {
+            ShowProfile(Models.Manager.m_currentSuggestedProfilInfo);
         }
     }
 }

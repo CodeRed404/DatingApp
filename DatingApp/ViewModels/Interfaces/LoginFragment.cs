@@ -69,6 +69,11 @@ namespace DatingApp.ViewModels.Interfaces
 
             if (Models.Manager.LoadProfile(username))
             {
+                if (!Models.Manager.LoadProfile(username))
+                {
+                    ShowErrorMessage("Es gab ein Problem beim laden Ihres Profils, bitte versuchen Sie es erneut und kontaktieren Sie ggf. unser Service-Team.");
+                    return;
+                }
                 ViewModels.Interfaces.MainPage.ShowHomeNoLogin();
                 MediaPlayer player = new MediaPlayer();
                 player.Source = MediaSource.CreateFromUri(new Uri("ms-appx:///Assets/Sounds/login.mp3"));

@@ -120,6 +120,8 @@ namespace DatingApp.ViewModels.Interfaces
             }
 
             Sqlite.SaveProfile(profile);
+
+            MainPage.ShowLogin();
         }
 
         private static void ShowErrorMessage(string message)

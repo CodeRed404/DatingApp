@@ -14,9 +14,9 @@ namespace DatingApp.Models.Auth
 
 
         #region CONSTRUCTORS
-        internal Password(string password, bool isHash = false)
+        internal Password(string password, bool isHashed = false)
         {
-            if (!isHash)
+            if (!isHashed)
                 m_password_salt_hash = Hash(password);
             else
                 m_password_salt_hash = password;
@@ -24,12 +24,8 @@ namespace DatingApp.Models.Auth
         #endregion
 
         #region FUNCTIONS
-        internal void Save()
-        {
-            // Save password in database
-        }
 
-        internal void Sync()
+        internal void Sync(string username)
         {
             // Get Password from database
         }
@@ -41,9 +37,7 @@ namespace DatingApp.Models.Auth
         static readonly int HASH_SIZE = 32; // in bytes
         static readonly int ITERATIONS = 600_000;
 
-        /// <summary>
-        /// Returns your password in hashed format
-        /// </summary>
+        // Return the input password in hashed format
         internal static string Hash(string password)
         {
             byte[] salt = RandomNumberGenerator.GetBytes(SALT_SIZE);
@@ -51,12 +45,6 @@ namespace DatingApp.Models.Auth
             return Convert.ToBase64String(salt) + "." + Convert.ToBase64String(hash);
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="password">input password (not hashed (just the password))</param>
-        /// <param name="stored">stored user password (salt + hashed password)</param>
-        /// <returns></returns>
         internal static bool Verify(string password, string stored)
         {
             string[] stored_parts = stored.Split('.');

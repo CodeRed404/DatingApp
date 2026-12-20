@@ -28,7 +28,7 @@ namespace DatingApp.ViewModels.Interfaces
         public static void Init()
         {
             Debug.WriteLine("MainPageInit");
-            Models.Manager.Init();
+            //Models.Manager.Init();
         }
 
         // Call to show login screen
