@@ -22,6 +22,25 @@ namespace DatingApp.Views
         public SettingsFragment()
         {
             InitializeComponent();
+
+            Interface.SetShowSettingsEventHandler((obj, e) => ShowSettings(e));
+            Interface.Init();
+        }
+
+        private void ShowSettings(Interface.Settings settings)
+        {
+            ProfileVisibleSwitch.IsOn = settings.profileVisible;
+            OnlineStatusVisibleSwitch.IsOn = settings.onlineStatusVisible;
+        }
+
+        private void SaveChangesButtonClick(object sender, RoutedEventArgs e)
+        {
+            Interface.Settings set = new()
+            {
+                profileVisible = ProfileVisibleSwitch.IsOn,
+                onlineStatusVisible = ProfileVisibleSwitch.IsOn
+            };
+            Interface.SaveChangesButtonClick(set);
         }
     }
 }
