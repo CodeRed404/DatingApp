@@ -11,5 +11,14 @@ namespace DatingApp.ViewModels.Interfaces
         {
             Debug.WriteLine("ProfileFragment");
         }
+
+
+
+
+
+        public static void ShowInterests(List<string> interests)
+        {
+
+        }
     }
 }

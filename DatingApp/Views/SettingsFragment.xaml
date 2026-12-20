@@ -14,7 +14,7 @@
 
                 <Grid>
                     <TextBlock Text="Einstellungen" FontSize="24"/>
-                    <Button Content="Änderungen speichern" HorizontalAlignment="Right"/>
+                    <Button Content="Änderungen speichern" HorizontalAlignment="Right" Click="SaveChangesButtonClick"/>
                 </Grid>
                 
                 <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Padding="20">
@@ -28,8 +28,8 @@
                 <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Padding="20">
                     <StackPanel Spacing="10">
                         <TextBlock Text="Privatsphäre" FontWeight="Bold"/>
-                        <ToggleSwitch Header="Profil sichtbar" IsOn="True"/>
-                        <ToggleSwitch Header="Online-Status anzeigen" IsOn="True"/>
+                        <ToggleSwitch x:Name="ProfileVisibleSwitch" Header="Profil sichtbar" IsOn="True"/>
+                        <ToggleSwitch x:Name="OnlineStatusVisibleSwitch" Header="Online-Status anzeigen" IsOn="True"/>
                       
                     </StackPanel>
                 </Border>

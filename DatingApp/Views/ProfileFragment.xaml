@@ -39,6 +39,7 @@
                     <Button Content="Computers" CornerRadius="15"/>
                     <Button Content="IT" CornerRadius="15"/>
                     <Button Content="Robotics" CornerRadius="15"/>
+                   
                     <Button Content="+" CornerRadius="15"/>
                 </StackPanel>
 
