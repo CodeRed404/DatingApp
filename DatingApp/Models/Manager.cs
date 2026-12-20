@@ -23,7 +23,7 @@ namespace DatingApp.Models
         internal static Profiles.Profile[] m_likedProfiles { get; private set; } = new Profiles.Profile[3];
         private static byte m_lastSavedLikedProfilAt = 2;
 
-        internal static async Task<bool> LoadProfile(string username)
+        internal static bool LoadProfile(string username)
         {
             Profiles.Profile? user_ = Services.Sqlite.LoadProfile(username);
             if (user_ == null)
@@ -33,10 +33,7 @@ namespace DatingApp.Models
 
             m_user = user_;
 
-            await m_user.SetAddressAsync(m_user.m_address);
-            await Task.Delay(1100);
-
-            _ = LoadSuggestionProfiles();
+            LoadSuggestionProfiles();
             UpdateSuggestionProfile();
 
             return true;
@@ -53,7 +50,7 @@ namespace DatingApp.Models
             if (m_currentSuggestedProfilIndex >= m_suggestionProfiles.Count)
             {
                 m_currentSuggestedProfilIndex = 0;
-                _ = LoadSuggestionProfiles();
+                LoadSuggestionProfiles();
             }
 
             UpdateSuggestionProfile();
@@ -103,21 +100,15 @@ namespace DatingApp.Models
             m_currentSuggestedProfilInfo.info = "Matching: " + (m_currentSuggestedProfilMatchInfo.totalMatch * 100).ToString("0.00") + "%";
 
             // Only for DEBUG
-            m_currentSuggestedProfilInfo.info += "\n\nyou: " + m_user.m_address.postalCode + " " + m_user.m_address.city + ", " + m_user.m_address.street + " " + m_user.m_address.houseNumber + "\nshe: " + currSuggProfile.m_address.postalCode + " " + currSuggProfile.m_address.city + ", " + currSuggProfile.m_address.street + " " + currSuggProfile.m_address.houseNumber;
+            m_currentSuggestedProfilInfo.info += "\n\nFor DEBUG:\nyourAddr: " + m_user.m_address.postalCode + " " + m_user.m_address.city + ", " + m_user.m_address.street + " " + m_user.m_address.houseNumber + "\nmatchAddr: " + currSuggProfile.m_address.postalCode + " " + currSuggProfile.m_address.city + ", " + currSuggProfile.m_address.street + " " + currSuggProfile.m_address.houseNumber;
 
             if (!m_showedProfiles_usernames.Contains(currSuggProfile.m_username))
                 m_showedProfiles_usernames.Add(currSuggProfile.m_username);
         }
 
-        private static async Task LoadSuggestionProfiles()
+        private static void LoadSuggestionProfiles()
         {
             List<Profiles.Profile> profiles = Services.Sqlite.LoadProfilesAllGender(!m_user.m_male);
-
-            foreach (Profiles.Profile p in profiles)
-            {
-                await p.SetAddressAsync(p.m_address);
-                await Task.Delay(1100);
-            }
 
             m_suggestionProfiles = profiles;
         }

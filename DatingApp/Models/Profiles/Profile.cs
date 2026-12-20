@@ -265,38 +265,10 @@ namespace DatingApp.Models.Profiles
         {
             try
             {
-                /*
-                using HttpClient client = new HttpClient();
-                client.DefaultRequestHeaders.UserAgent.ParseAdd("Agent (mail@mail.de)");
-
-                string addressOneString = address.postalCode + " " + address.city + ", " + address.street + " " + address.houseNumber;
-                string url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(addressOneString)}&format=jsonv2&limit=1";
-                JsonNode address_jsonNode = JsonNode.Parse(await client.GetStringAsync(url))[0];
-
-                if (address_jsonNode == null)
-                {
-                    Debug.WriteLine("ERROR while checking the address.");
-                    return;
-                }
-
-                m_lat = double.Parse(address_jsonNode["lat"].ToString());
-                m_lon = double.Parse(address_jsonNode["lon"].ToString());
-                */
-
-
-                /*
-                string street = $"{address.houseNumber} {address.street}";
-                string url = "https://nominatim.openstreetmap.org/search" +
-                                $"?street={Uri.EscapeDataString(street)}" +
-                                $"&city={Uri.EscapeDataString(address.city)}" +
-                                $"postalcode={Uri.EscapeDataString(address.postalCode)}" +
-                                "&format=jsonv2&limit=1";
-                */
                 string addressOneString = address.postalCode + " " + address.city + ", " + address.street + " " + address.houseNumber;
                 string url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(addressOneString)}&format=jsonv2&limit=1";
 
                 string json = await m_client.GetStringAsync(url);
-                await Task.Delay(1100);
 
                 if (JsonNode.Parse(json) is not JsonArray results || results.Count == 0)
                 {

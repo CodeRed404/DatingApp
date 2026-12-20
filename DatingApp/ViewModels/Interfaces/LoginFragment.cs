@@ -34,7 +34,7 @@ namespace DatingApp.ViewModels.Interfaces
         }
 
         // Called when "Anmelden" is pressed. Return true if login sucessfull, false otherwise
-        public static async Task Login(string username, string password)
+        public static void Login(string username, string password)
         {
             HideErrorMessage();
 
@@ -68,9 +68,7 @@ namespace DatingApp.ViewModels.Interfaces
                 return;
             }
 
-            bool profilLoaded = await Models.Manager.LoadProfile(username);
-            await Task.Delay(1100);
-            if (profilLoaded)
+            if (Models.Manager.LoadProfile(username))
             {
                 /*
                 if (!Models.Manager.LoadProfile(username))
