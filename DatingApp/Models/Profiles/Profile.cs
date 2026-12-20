@@ -132,6 +132,7 @@ namespace DatingApp.Models.Profiles
         #endregion
 
         internal string m_username { get; private set; } = string.Empty;
+        internal bool m_male { get; private set; } = true;
         internal string m_firstname { get; private set; } = string.Empty;
         internal string m_lastname { get; private set; } = string.Empty;
         internal uint m_age { get; private set; } = 0;
@@ -193,9 +194,10 @@ namespace DatingApp.Models.Profiles
         /// <summary>
         /// Loading a profil
         /// </summary>
-        internal Profile(string username, string firstname, string lastname, uint age, COLOR favoriteColor, List<INTEREST> interests, List<HOBBY> hobbies, List<MUSIC_GENRE> musicTaste, float humor, bool isSmoker, float smokingHate, bool hasPets, float petsHate, float sporty, float partner_sporty_wish, bool partner_sporty_not_matters, Address address, Password password)
+        internal Profile(string username, bool male, string firstname, string lastname, uint age, COLOR favoriteColor, List<INTEREST> interests, List<HOBBY> hobbies, List<MUSIC_GENRE> musicTaste, float humor, bool isSmoker, float smokingHate, bool hasPets, float petsHate, float sporty, float partner_sporty_wish, bool partner_sporty_not_matters, Address address, Password password)
         {
             m_username = username;
+            m_male = male;
             m_firstname = firstname;
             m_lastname = lastname;
             m_age = age;
@@ -217,7 +219,7 @@ namespace DatingApp.Models.Profiles
             SetAddress(address);
         }
 
-        internal Profile(string username, string firstname, string lastname, uint age, Address address, Password password) : this(username, firstname, lastname, age, favoriteColor:COLOR.PINK, interests:new(), hobbies:new(), musicTaste:new(), humor:0.5f, isSmoker: false, smokingHate:0.5f, hasPets:false, petsHate:0.0f, sporty:0.5f, partner_sporty_wish:0.5f, partner_sporty_not_matters:true, address, password)
+        internal Profile(string username, bool male, string firstname, string lastname, uint age, Address address, Password password) : this(username, male, firstname, lastname, age, favoriteColor:COLOR.PINK, interests:new(), hobbies:new(), musicTaste:new(), humor:0.5f, isSmoker: false, smokingHate:0.5f, hasPets:false, petsHate:0.0f, sporty:0.5f, partner_sporty_wish:0.5f, partner_sporty_not_matters:true, address, password)
         {
             
         }
