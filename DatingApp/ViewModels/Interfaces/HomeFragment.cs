@@ -40,7 +40,7 @@ namespace DatingApp.ViewModels.Interfaces
 
         public static void ShowProfile(string shortInfo, string distance, string info)
         {
-            m_showProfileEventHandler.Invoke(null, new ProfileEventArgs(shortInfo, distance, info));
+            m_showProfileEventHandler?.Invoke(null, new ProfileEventArgs(shortInfo, distance, info));
         }
 
         // X button on the left
