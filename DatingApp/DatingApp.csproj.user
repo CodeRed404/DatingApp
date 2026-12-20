@@ -7,6 +7,7 @@
     <ActiveDebugProfile>DatingApp (Package)</ActiveDebugProfile>
     <AppIconSource>C:\Users\farme\Downloads\FixieLogo_DatingApp\Fixie-Hearthonly.png</AppIconSource>
     <PackageLogoSource>C:\Users\farme\Downloads\FixieLogo_DatingApp\Fixie-Hearthonly.png</PackageLogoSource>
+    <_LastSelectedProfileId>C:\Users\farme\Schule\DatingApp\DatingApp\DatingApp\Properties\PublishProfiles\win-x64.pubxml</_LastSelectedProfileId>
   </PropertyGroup>
   <ItemGroup>
     <None Update="App.xaml">
