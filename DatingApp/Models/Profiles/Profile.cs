@@ -1,6 +1,7 @@
 using DatingApp.Models.Auth;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.Net.Http;
 using System.Text;
@@ -131,6 +132,16 @@ namespace DatingApp.Models.Profiles
         }
         #endregion
 
+
+        private static readonly HttpClient m_client = CreateClient();
+        private static HttpClient CreateClient()
+        {
+            HttpClient client = new HttpClient();
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("DatingApp/1.0 (mail@mail.de)");
+            return client;
+        }
+
+
         internal string m_username { get; private set; } = string.Empty;
         internal bool m_male { get; private set; } = true;
         internal string m_firstname { get; private set; } = string.Empty;
@@ -216,12 +227,12 @@ namespace DatingApp.Models.Profiles
             m_address = address;
             m_password = password;
 
-            SetAddress(address);
+            //await SetAddressAsync(address);
         }
 
         internal Profile(string username, bool male, string firstname, string lastname, uint age, Address address, Password password) : this(username, male, firstname, lastname, age, favoriteColor:COLOR.PINK, interests:new(), hobbies:new(), musicTaste:new(), humor:0.5f, isSmoker: false, smokingHate:0.5f, hasPets:false, petsHate:0.0f, sporty:0.5f, partner_sporty_wish:0.5f, partner_sporty_not_matters:true, address, password)
         {
-            
+            //Services.Sqlite.SaveProfile(this);
         }
         #endregion
 
@@ -250,22 +261,58 @@ namespace DatingApp.Models.Profiles
             m_musicTaste.Add(musicGenre);
         }
 
-        internal async void SetAddress(Address address)
+        internal async Task<bool> SetAddressAsync(Address address)
         {
             try
             {
+                /*
                 using HttpClient client = new HttpClient();
                 client.DefaultRequestHeaders.UserAgent.ParseAdd("Agent (mail@mail.de)");
 
-                string url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(address.postalCode + " " + address.city + ", " + address.street + " " + address.houseNumber)}&format=jsonv2&limit=1";
+                string addressOneString = address.postalCode + " " + address.city + ", " + address.street + " " + address.houseNumber;
+                string url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(addressOneString)}&format=jsonv2&limit=1";
                 JsonNode address_jsonNode = JsonNode.Parse(await client.GetStringAsync(url))[0];
+
+                if (address_jsonNode == null)
+                {
+                    Debug.WriteLine("ERROR while checking the address.");
+                    return;
+                }
 
                 m_lat = double.Parse(address_jsonNode["lat"].ToString());
                 m_lon = double.Parse(address_jsonNode["lon"].ToString());
+                */
+
+
+                /*
+                string street = $"{address.houseNumber} {address.street}";
+                string url = "https://nominatim.openstreetmap.org/search" +
+                                $"?street={Uri.EscapeDataString(street)}" +
+                                $"&city={Uri.EscapeDataString(address.city)}" +
+                                $"postalcode={Uri.EscapeDataString(address.postalCode)}" +
+                                "&format=jsonv2&limit=1";
+                */
+                string addressOneString = address.postalCode + " " + address.city + ", " + address.street + " " + address.houseNumber;
+                string url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(addressOneString)}&format=jsonv2&limit=1";
+
+                string json = await m_client.GetStringAsync(url);
+                await Task.Delay(1100);
+
+                if (JsonNode.Parse(json) is not JsonArray results || results.Count == 0)
+                {
+                    Debug.WriteLine("Address not found");
+                    return false;
+                }
+
+                JsonNode first = results[0];
+                m_lat = double.Parse((string)first["lat"]!, CultureInfo.InvariantCulture);
+                m_lon = double.Parse((string)first["lon"]!, CultureInfo.InvariantCulture);
+                return true;
             }
-            catch
+            catch (Exception e)
             {
-                
+                Debug.WriteLine($"ERROR while checking address: {e.Message}");
+                return false;
             }
         }
         #endregion

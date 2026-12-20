@@ -47,18 +47,21 @@ namespace DatingApp.ViewModels.Interfaces
         // X button on the left
         public static void ButtonDeclineClick()
         {
+            Models.Manager.NextSuggestionProfile();
             UpdatePartner();
         }
 
         // Hearth button in the middle
         public static void ButtonDateClick()
         {
+            Models.Manager.NextSuggestionProfile();
             UpdatePartner();
         }
 
         // Back button on the right
         public static void ButtonBackClick()
         {
+            Models.Manager.LastSeggestionProfil();
             UpdatePartner();
         }
 

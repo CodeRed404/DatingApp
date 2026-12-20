@@ -1,8 +1,10 @@
-﻿using System;
+﻿using DatingApp.Models.Profiles;
+using DatingApp.Services;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using DatingApp.Models.Profiles;
-using DatingApp.Services;
+using Windows.Media.Core;
+using Windows.Media.Playback;
 
 namespace DatingApp.ViewModels.Interfaces
 {
@@ -120,6 +122,9 @@ namespace DatingApp.ViewModels.Interfaces
             }
 
             Sqlite.SaveProfile(profile);
+            MediaPlayer player = new MediaPlayer();
+            player.Source = MediaSource.CreateFromUri(new Uri("ms-appx:///Assets/Sounds/login.wav"));
+            player.Play();
 
             MainPage.ShowLogin();
         }

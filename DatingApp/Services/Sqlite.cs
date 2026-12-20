@@ -43,10 +43,10 @@ namespace DatingApp.Services
 
             var addr1 = new Profile.Address
             {
-                postalCode = "34572",
-                city = "Koeln",
-                street = "Tolle Strasse",
-                houseNumber = "34A"
+                postalCode = "51467",
+                city = "Bergisch Gladbach",
+                street = "Odenthaler Straße",
+                houseNumber = "175"
             };
 
             var pw1 = new Password("kakapopo");
@@ -57,10 +57,10 @@ namespace DatingApp.Services
 
             var addr2 = new Profile.Address
             {
-                postalCode = "34572",
-                city = "Koeln",
-                street = "Tolle Strasse",
-                houseNumber = "34A"
+                postalCode = "51469",
+                city = "Bergisch Gladbach",
+                street = "Bensberger Straße",
+                houseNumber = "140"
             };
 
             var pw2 = new Password("kakapodpo");

@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Text;
 using Windows.Media.Core;
 using Windows.Media.Playback;
@@ -33,7 +34,7 @@ namespace DatingApp.ViewModels.Interfaces
         }
 
         // Called when "Anmelden" is pressed. Return true if login sucessfull, false otherwise
-        public static void Login(string username, string password)
+        public static async Task Login(string username, string password)
         {
             HideErrorMessage();
 
@@ -67,19 +68,24 @@ namespace DatingApp.ViewModels.Interfaces
                 return;
             }
 
-            if (Models.Manager.LoadProfile(username))
+            bool profilLoaded = await Models.Manager.LoadProfile(username);
+            await Task.Delay(1100);
+            if (profilLoaded)
             {
+                /*
                 if (!Models.Manager.LoadProfile(username))
                 {
                     ShowErrorMessage("Es gab ein Problem beim laden Ihres Profils, bitte versuchen Sie es erneut und kontaktieren Sie ggf. unser Service-Team.");
                     return;
                 }
+                */
                 ViewModels.Interfaces.MainPage.ShowHomeNoLogin();
                 MediaPlayer player = new MediaPlayer();
-                player.Source = MediaSource.CreateFromUri(new Uri("ms-appx:///Assets/Sounds/login.mp3"));
+                player.Source = MediaSource.CreateFromUri(new Uri("ms-appx:///Assets/Sounds/login.wav"));
                 player.Play();
                 return;
             }
+
             ShowErrorMessage("Could not load profil, try closing and opening fixie.");
             return;
         }
