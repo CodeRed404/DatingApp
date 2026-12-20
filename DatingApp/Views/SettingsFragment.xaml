@@ -16,12 +16,12 @@
                     <TextBlock Text="Einstellungen" FontSize="24"/>
                     <Button Content="Änderungen speichern" HorizontalAlignment="Right" Click="SaveChangesButtonClick"/>
                 </Grid>
-                
+
                 <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="10" Padding="20">
                     <StackPanel Spacing="10">
                         <TextBlock Text="Konto &amp; Sicherheit" FontWeight="Bold"/>
-                        <Button Content="Passwort ändern" HorizontalAlignment="Stretch"/>
-                        <Button Content="Konto löschen" HorizontalAlignment="Stretch"/>
+                        <Button Content="Passwort ändern" HorizontalAlignment="Stretch" Click="ButtonChangePasswordClick"/>
+                        <Button Content="Konto löschen" HorizontalAlignment="Stretch" Click="ButtonDeleteAccountClick"/>
                     </StackPanel>
                 </Border>
 
@@ -30,7 +30,6 @@
                         <TextBlock Text="Privatsphäre" FontWeight="Bold"/>
                         <ToggleSwitch x:Name="ProfileVisibleSwitch" Header="Profil sichtbar" IsOn="True"/>
                         <ToggleSwitch x:Name="OnlineStatusVisibleSwitch" Header="Online-Status anzeigen" IsOn="True"/>
-                      
                     </StackPanel>
                 </Border>
 
@@ -58,9 +57,8 @@
                     <Button x:Name="LogoutButton" Content="Ausloggen" HorizontalAlignment="Stretch"/>
                     <Button x:Name="DeleteProfileButton" Content="Profil löschen" HorizontalAlignment="Stretch" Background="Red" Foreground="White"/>
                 </StackPanel>
-                
+
             </StackPanel>
         </ScrollViewer>
-        
     </Grid>
 </local:FragmentPage>
