@@ -37,7 +37,7 @@ public sealed partial class RegisterFragment : FragmentPage
 
     private void ButtonRegisterClick(object sender, RoutedEventArgs e)
     {
-        Interface.ButtonRegisterClick(UsernameBox.Text, FirstnameBox.Text, LastNameBox.Text, AgeBox.Text,
+        Interface.ButtonRegisterClick(UsernameBox.Text, MaleToggle.IsOn, FirstnameBox.Text, LastNameBox.Text, AgeBox.Text,
             StreetBox.Text, LastNameBox.Text, PostalCodeBox.Text, CityBox.Text, PasswordBox.Password);
     }
 
