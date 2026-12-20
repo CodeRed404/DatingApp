@@ -20,7 +20,8 @@ namespace DatingApp.ViewModels.Interfaces
         public static void Init()
         {
             Debug.WriteLine("ProfileFragment");
-            
+            if (Models.Manager.m_user != null)
+                ShowProfile(Models.Manager.m_user);
         }
 
 
@@ -33,7 +34,8 @@ namespace DatingApp.ViewModels.Interfaces
         // Gets called when profile should be saved
         public static void SaveProfileButtonClick(Profile newProfile)
         {
-            
+            Models.Manager.m_user = newProfile;
+            Models.Manager.SaveProfile();
         }
     }
 }
