@@ -159,6 +159,7 @@ namespace DatingApp.Models.Profiles
         // private PublicProfil m_publicProfil;
 
         #region MATCH_CRITERIA
+
         // Values of the match criterias
         const float MATCH_CRITERIA_AGE = 0.25f;
         const float MATCH_CRITERIA_SMOKING = 0.25f;
@@ -169,6 +170,23 @@ namespace DatingApp.Models.Profiles
         const float MATCH_CRITERIA_SPORT = 0.05f;
         const float MATCH_CRITERIA_MUSIC_TASTE = 0.03f;
         const float MATCH_CRITERIA_HOBBIES = 0.02f;
+
+        internal struct MatchInfo
+        {
+            internal float ageMatch;
+            internal float smokingMatch;
+            internal float addressMatch;
+            internal float humorMatch;
+            internal float interestsMatch;
+            internal float petsMatch;
+            internal float sportMatch;
+            internal float musicTasteMatch;
+            internal float hobbiesMatch;
+            internal float totalMatch;
+
+
+            internal double distanceInfo;
+        }
         #endregion
 
         #region CONSTRUCTORS
@@ -196,7 +214,7 @@ namespace DatingApp.Models.Profiles
             m_address = address;
             m_password = password;
 
-            // calc lat and lon
+            SetAddress(address);
         }
 
         internal Profile(string username, string firstname, string lastname, uint age, Address address, Password password) : this(username, firstname, lastname, age, favoriteColor:COLOR.PINK, interests:new(), hobbies:new(), musicTaste:new(), humor:0.5f, isSmoker: false, smokingHate:0.5f, hasPets:false, petsHate:0.0f, sporty:0.5f, partner_sporty_wish:0.5f, partner_sporty_not_matters:true, address, password)
@@ -237,54 +255,66 @@ namespace DatingApp.Models.Profiles
                 using HttpClient client = new HttpClient();
                 client.DefaultRequestHeaders.UserAgent.ParseAdd("Agent (mail@mail.de)");
 
-                string url = ""; // $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(address.)}&format=jsonv2&limit=1";
+                string url = $"https://nominatim.openstreetmap.org/search?q={Uri.EscapeDataString(address.postalCode + " " + address.city + ", " + address.street + " " + address.houseNumber)}&format=jsonv2&limit=1";
                 JsonNode address_jsonNode = JsonNode.Parse(await client.GetStringAsync(url))[0];
 
                 m_lat = double.Parse(address_jsonNode["lat"].ToString());
                 m_lon = double.Parse(address_jsonNode["lon"].ToString());
             }
-            catch (Exception e)
+            catch
             {
-                // ERROR ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-                throw;
+                
             }
         }
         #endregion
 
         #region STATIC
         #region MATCH_SYSTEM
-        internal static float Match(Profile p1, Profile p2)
+        internal static MatchInfo Match(Profile p1, Profile p2)
         {
-            float match_percentage = 0.0f;
+            MatchInfo matchFit = new MatchInfo();
+            matchFit.totalMatch = 0.0f;
 
             // Age
-            match_percentage += MATCH_CRITERIA_AGE * GetPartnerAgeMatch(p1.m_age, p2.m_age);
+            matchFit.ageMatch = GetPartnerAgeMatch(p1.m_age, p2.m_age);
+            matchFit.totalMatch += MATCH_CRITERIA_AGE * matchFit.ageMatch;
 
             // Smoking
-            match_percentage += MATCH_CRITERIA_SMOKING * GetPartnerSmokingMatch(p1.m_isSmoker, p1.m_smokingHate, p2.m_isSmoker, p2.m_smokingHate);
+            matchFit.smokingMatch = GetPartnerSmokingMatch(p1.m_isSmoker, p1.m_smokingHate, p2.m_isSmoker, p2.m_smokingHate);
+            matchFit.totalMatch += MATCH_CRITERIA_SMOKING * matchFit.smokingMatch;
 
             // Place of residence distance
-            match_percentage += MATCH_CRITERIA_PLACE_OF_RESIDENCE_DISTANCE * GetPartnerAdressMatch(p1.m_lat, p2.m_lon, p2.m_lat, p2.m_lon);
+            matchFit.distanceInfo = GetKm(p1.m_lat, p1.m_lon, p2.m_lat, p2.m_lon);
+            matchFit.addressMatch = GetPartnerAdressMatch(matchFit.distanceInfo);
+            matchFit.totalMatch += MATCH_CRITERIA_PLACE_OF_RESIDENCE_DISTANCE * matchFit.addressMatch;
 
             // Humor
-            match_percentage += MATCH_CRITERIA_HUMOR * GetPartnerHumorMatch(p1.m_humor, p2.m_humor);
+            matchFit.humorMatch = GetPartnerHumorMatch(p1.m_humor, p2.m_humor);
+            matchFit.totalMatch += MATCH_CRITERIA_HUMOR * matchFit.humorMatch;
 
             // Interests
-            match_percentage += MATCH_CRITERIA_INTERESTS * GetPartnerInterestsMatch(p1.m_interests, p2.m_interests);
+            matchFit.interestsMatch = GetPartnerInterestsMatch(p1.m_interests, p2.m_interests);
+            matchFit.totalMatch += MATCH_CRITERIA_INTERESTS * matchFit.interestsMatch;
 
             // Pets
-            match_percentage += MATCH_CRITERIA_PETS * GetPartnerPetsMatch(p1.m_hasPets, p1.m_petsHate, p2.m_hasPets, p2.m_petsHate);
+            matchFit.petsMatch = GetPartnerPetsMatch(p1.m_hasPets, p1.m_petsHate, p2.m_hasPets, p2.m_petsHate);
+            matchFit.totalMatch += MATCH_CRITERIA_PETS * matchFit.petsMatch;
 
             // Sport
-            match_percentage += MATCH_CRITERIA_SPORT * GetPartnerSportsMatch(p1.m_sporty, p1.m_partner_sporty_wish, p1.m_partner_sporty_not_matters, p2.m_sporty, p2.m_partner_sporty_wish, p2.m_partner_sporty_not_matters);
+            matchFit.sportMatch = GetPartnerSportsMatch(p1.m_sporty, p1.m_partner_sporty_wish, p1.m_partner_sporty_not_matters, p2.m_sporty, p2.m_partner_sporty_wish, p2.m_partner_sporty_not_matters);
+            matchFit.totalMatch += MATCH_CRITERIA_SPORT * matchFit.sportMatch;
 
             // Music taste
-            match_percentage += MATCH_CRITERIA_MUSIC_TASTE * GetPartnerMusicTasteMatch(p1.m_musicTaste, p2.m_musicTaste);
+            matchFit.musicTasteMatch = GetPartnerMusicTasteMatch(p1.m_musicTaste, p2.m_musicTaste);
+            matchFit.totalMatch += MATCH_CRITERIA_MUSIC_TASTE * matchFit.musicTasteMatch;
 
             // Hobbies
-            match_percentage += MATCH_CRITERIA_HOBBIES * GetPartnerHobbiesMatch(p1.m_hobbies, p2.m_hobbies);
+            matchFit.hobbiesMatch = GetPartnerHobbiesMatch(p1.m_hobbies, p2.m_hobbies);
+            matchFit.totalMatch += MATCH_CRITERIA_HOBBIES * matchFit.hobbiesMatch;
 
-            return setBetween(match_percentage);
+            matchFit.totalMatch = setBetween(matchFit.totalMatch);
+
+            return matchFit;
         }
 
         // AGE ------------------------------------------------------------------------------------------------------------------
@@ -352,11 +382,9 @@ namespace DatingApp.Models.Profiles
             km = r * 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
             return km;
         }
-        private static float GetPartnerAdressMatch(double p1_lat, double p1_lon, double p2_lat, double p2_lon)
+        private static float GetPartnerAdressMatch(double distance)
         {
             float adressMatch = 0.0f;
-
-            double distance = GetKm(p1_lat, p1_lon, p2_lat, p2_lon);
 
             if (distance < 5)
             {
@@ -399,6 +427,9 @@ namespace DatingApp.Models.Profiles
         // INTERESTS ------------------------------------------------------------------------------------------------------------
         private static float GetPartnerInterestsMatch(List<INTEREST> p1_interests, List<INTEREST> p2_interests)
         {
+            if (p1_interests.Count <= 0 || p2_interests.Count <= 0)
+                return 1.0f;
+
             float interestsMatch = 0.0f;
 
             uint sameInterestsCounter = 0;
@@ -460,9 +491,12 @@ namespace DatingApp.Models.Profiles
         // MUSIC TASTE ----------------------------------------------------------------------------------------------------------
         private static float GetPartnerMusicTasteMatch(List<MUSIC_GENRE> p1_musicTaste, List<MUSIC_GENRE> p2_musicTaste)
         {
+            if (p1_musicTaste.Count <= 0 || p2_musicTaste.Count <= 0)
+                return 1.0f;
+
             float musicTasteMatch = 0.0f;
 
-            uint sameMusicTastesCounter = 0;
+            int sameMusicTastesCounter = 0;
 
             List<MUSIC_GENRE> checkedMusicTastes = new();
 
@@ -478,19 +512,22 @@ namespace DatingApp.Models.Profiles
             }
 
             // person_x_musicTaste_count
-            uint p1_mT_count = (uint)p1_musicTaste.Count();
-            uint p2_mT_count = (uint)p2_musicTaste.Count();
+            int p1_mT_count = p1_musicTaste.Count();
+            int p2_mT_count = p2_musicTaste.Count();
 
-            uint smallestMusicTastesCount = (p1_mT_count <= p2_mT_count ? p1_mT_count : p2_mT_count);
+            int smallestMusicTastesCount = (p1_mT_count <= p2_mT_count ? p1_mT_count : p2_mT_count);
 
             musicTasteMatch = (float)sameMusicTastesCounter / (float)smallestMusicTastesCount;
-
+            
             return setBetween(musicTasteMatch);
         }
 
         // HOBBIES --------------------------------------------------------------------------------------------------------------
         private static float GetPartnerHobbiesMatch(List<HOBBY> p1_hobbies, List<HOBBY> p2_hobbies)
         {
+            if (p1_hobbies.Count <= 0 || p2_hobbies.Count <= 0)
+                return 1.0f;
+
             float hobbiesMatch = 0.0f;
 
             uint sameHobbiesCounter = 0;
