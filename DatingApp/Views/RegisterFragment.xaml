@@ -17,6 +17,7 @@
                 <TextBox x:Name="FirstnameBox" Header="Vorname" PlaceholderText="Vorname"/>
                 <TextBox x:Name="LastNameBox" Header="Nachname" PlaceholderText="Nachname"/>
 
+                <ToggleSwitch x:Name="MaleToggle" Header="Dein Geschlecht" OffContent="Weiblich" OnContent="Männlich"/>
                 <NumberBox x:Name="AgeBox" Header="Alter" PlaceholderText="18" Minimum="18" Maximum="99" SpinButtonPlacementMode="Inline"/>
 
                 <TextBox x:Name="StreetBox" Header="Straße" PlaceholderText="Musterstraße"/>

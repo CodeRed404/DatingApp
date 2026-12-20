@@ -50,7 +50,7 @@ namespace DatingApp.Services
             };
 
             var pw1 = new Password("kakapopo");
-            var p1 = new Profile("markus67", "Markus", "Goose", 20, addr1, pw1);
+            var p1 = new Profile("markus67", true, "Markus", "Goose", 20, addr1, pw1);
             p1.AddHobby(HOBBY.BASEBALL);
             p1.AddHobby(HOBBY.PROGRAMMING);
 
@@ -64,7 +64,7 @@ namespace DatingApp.Services
             };
 
             var pw2 = new Password("kakapodpo");
-            var p2 = new Profile("dmarkus67", "Marasdfkus", "Gooadsfse", 20, addr2, pw2);
+            var p2 = new Profile("dmarkus67", false, "Marasdfkus", "Gooadsfse", 20, addr2, pw2);
             p2.AddHobby(HOBBY.STRATEGY_GAMES);
             p2.AddHobby(HOBBY.SURFING);
             p2.AddHobby(HOBBY.YOGA);
@@ -114,6 +114,7 @@ namespace DatingApp.Services
             cmd.CommandText = $@"
                 CREATE TABLE IF NOT EXISTS Profiles (
                     idUsername VARCHAR({GetDataMaxLenght(DATA.USERNAME)}) PRIMARY KEY NOT NULL,
+                    male BOOLEAN,
                     firstName VARCHAR({GetDataMaxLenght(DATA.FIRST_NAME)}),
                     lastName VARCHAR({GetDataMaxLenght(DATA.LAST_NAME)}),
                     age INT,
@@ -241,12 +242,12 @@ namespace DatingApp.Services
             insert.Parameters.Clear();
             insert.CommandText = @"
                 INSERT OR REPLACE INTO Profiles(
-                    idUsername, firstName, lastName, age, favouriteColor, humor,
+                    idUsername, male, firstName, lastName, age, favouriteColor, humor,
                     isSmoker, smokingHate, hasPets, petsHate, sporty, partnerSportyWish,
                     partnerSportyNoMatters, ProfileAddress_idProfileAddress,
                     password_passwordHash
                 ) VALUES (
-                    @idUsername, @firstName, @lastName, @age, @favouriteColor, @humor,
+                    @idUsername,@male, @firstName, @lastName, @age, @favouriteColor, @humor,
                     @isSmoker, @smokingHate, @hasPets, @petsHate, @sporty, @partnerSportyWish,
                     @partnerSportyNoMatters, @ProfileAddress_idProfileAddress,
                     @password_passwordHash
@@ -254,6 +255,7 @@ namespace DatingApp.Services
             ";
 
             insert.Parameters.AddWithValue("@idUsername", prof.m_username);
+            insert.Parameters.AddWithValue("@male", prof.m_male);
             insert.Parameters.AddWithValue("@firstName", prof.m_firstname);
             insert.Parameters.AddWithValue("@lastName", prof.m_lastname);
             insert.Parameters.AddWithValue("@age", prof.m_age);
@@ -419,7 +421,7 @@ namespace DatingApp.Services
             select.Parameters.Clear();
             select.CommandText = @"
                 SELECT
-                    idUsername, firstName, lastName, age, favouriteColor, humor,
+                    idUsername, male, firstName, lastName, age, favouriteColor, humor,
                     isSmoker, smokingHate, hasPets, petsHate, sporty, partnerSportyWish,
                     partnerSportyNoMatters, a.postalCode, a.city,
                     a.street, a.houseNumber, password_passwordHash
@@ -443,18 +445,18 @@ namespace DatingApp.Services
             {
                 Address profAddress = new()
                 {
-                    postalCode = reader.GetString(13),
-                    city = reader.GetString(14),
-                    street = reader.GetString(15),
-                    houseNumber = reader.GetString(16)
+                    postalCode = reader.GetString(14),
+                    city = reader.GetString(15),
+                    street = reader.GetString(16),
+                    houseNumber = reader.GetString(17)
                 };
 
                 prof = new Profile(
-                    reader.GetString(0), reader.GetString(1), reader.GetString(2), (uint)reader.GetInt32(3),
-                    (COLOR)reader.GetInt32(4), profInterests, profHobbies, profMusicTastes,
-                    reader.GetFloat(5), reader.GetBoolean(6), reader.GetFloat(7), reader.GetBoolean(8), reader.GetFloat(9),
-                    reader.GetFloat(10), reader.GetFloat(11), reader.GetBoolean(12), profAddress,
-                    new (reader.GetString(17), true)
+                    reader.GetString(0), reader.GetBoolean(1), reader.GetString(2), reader.GetString(3), (uint)reader.GetInt32(4),
+                    (COLOR)reader.GetInt32(5), profInterests, profHobbies, profMusicTastes,
+                    reader.GetFloat(6), reader.GetBoolean(7), reader.GetFloat(8), reader.GetBoolean(9), reader.GetFloat(10),
+                    reader.GetFloat(11), reader.GetFloat(12), reader.GetBoolean(13), profAddress,
+                    new (reader.GetString(18), true)
                 );
             }
             reader.Close();
@@ -478,6 +480,40 @@ namespace DatingApp.Services
                 FROM
                     Profiles;
             ";
+
+            select.ExecuteNonQuery();
+            reader = select.ExecuteReader();
+
+            Profile prof;
+            // For every profile in db
+            while (reader.Read())
+            {
+                prof = LoadProfile(reader.GetString(0));
+                if (prof != null)
+                    profiles.Add(prof);
+            }
+
+
+            return profiles;
+        }
+
+        public static List<Profile> LoadProfilesAllGender(bool male)
+        {
+            SqliteCommand select = NewCommand();
+            SqliteDataReader reader;
+
+            List<Profile> profiles = new();
+
+            select.CommandText = @"
+                SELECT
+                    idUsername
+                FROM
+                    Profiles
+                WHERE
+                    male = @male;
+            ";
+
+            select.Parameters.AddWithValue("@male", male);
 
             select.ExecuteNonQuery();
             reader = select.ExecuteReader();
