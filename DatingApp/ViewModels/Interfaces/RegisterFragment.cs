@@ -30,7 +30,7 @@ namespace DatingApp.ViewModels.Interfaces
 
         }
 
-        public static void ButtonRegisterClick(string username, bool male, string firstName, string lastName, string age,
+        public static async void ButtonRegisterClick(string username, bool male, string firstName, string lastName, string age,
             string street, string houseNumber, string postalCode, string city, string password)
         {
             HideErrorMessage();
@@ -114,6 +114,8 @@ namespace DatingApp.ViewModels.Interfaces
             address.houseNumber = houseNumber;
 
             Models.Profiles.Profile profile = new Models.Profiles.Profile(username, male, firstName, lastName, converted_age, address, userPassword);
+
+            await profile.SetAddressAsync(profile.m_address);
 
             if (profile == null)
             {
