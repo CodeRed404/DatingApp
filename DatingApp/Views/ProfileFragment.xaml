@@ -26,54 +26,101 @@
         </Border>
         <ScrollViewer Grid.Column="1">
             <StackPanel Margin="20" Spacing="10">
-                <TextBlock Text="Markus,18" FontSize="24"/>
-                <TextBlock Text="@markus" Opacity="0.6"/>
+                <TextBlock x:Name="shortInfoTextBlock" Text="Markus,18" FontSize="24"/>
+                <TextBlock x:Name="usernameTextBlock" Text="@markus" Opacity="0.6"/>
 
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <ImageIcon Source="/Assets/Ui/Icons/map-pin.svg" Width="16" Height="16"/>
-                    <TextBlock Text="Bergisch Gladbach"/>
+                    <TextBlock x:Name="cityTextBlock" Text="Bergisch Gladbach"/>
                 </StackPanel>
-
+                
+                
                 <TextBlock Text="Interessen" FontWeight="Bold" Margin="0,10,0,0"/>
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                    <Button Content="Computers" CornerRadius="15"/>
-                    <Button Content="IT" CornerRadius="15"/>
-                    <Button Content="Robotics" CornerRadius="15"/>
-                    <Button Content="+" CornerRadius="15"/>
-                </StackPanel>
+                <ItemsControl x:Name="InterestsList" x:FieldModifier="public" ItemsSource="{x:Bind m_currInterests}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="10"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Button Content="{x:Bind}" CornerRadius="15"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button x:Name="AddInterestButton" Content="+" CornerRadius="15">
+                    <Button.Flyout>
+                        <Flyout>
+                            <ListView x:Name="AvailableInterestsList" SelectionMode="Single"
+                      SelectionChanged="AvailableInterestsList_SelectionChanged" ItemsSource="{x:Bind INTERESTS_TRANSLATION}"/>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
 
                 <TextBlock Text="Hobbys" FontWeight="Bold" Margin="0,10,0,0"/>
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                    <Button Content="Programming" CornerRadius="15"/>
-                    <Button Content="Chess" CornerRadius="15"/>
-                    <Button Content="Running" CornerRadius="15"/>
-                </StackPanel>
+                <ItemsControl x:Name="HobbiesList" x:FieldModifier="public" ItemsSource="{x:Bind m_currHobbys}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="10"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Button Content="{x:Bind}" CornerRadius="15"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
+                <Button x:Name="AddHobbyButton" Content="+" CornerRadius="15">
+                    <Button.Flyout>
+                        <Flyout>
+                            <ListView x:Name="AvailableHobbiesList" SelectionMode="Single"
+                      SelectionChanged="AvailableHobbiesList_SelectionChanged" ItemsSource="{x:Bind HOBBY_TRANSLATION}"/>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
                 <TextBlock Text="Musikgeschmack" FontWeight="Bold" Margin="0,10,0,0"/>
-                <StackPanel Orientation="Horizontal" Spacing="10">
-                    <Button Content="Metal" CornerRadius="15"/>
-                    <Button Content="Electronic" CornerRadius="15"/>
-                    <Button Content="Rock" CornerRadius="15"/>
-                </StackPanel>
+                <ItemsControl x:Name="MusicList" x:FieldModifier="public" ItemsSource="{x:Bind m_currMusicTaste}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="10"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Button Content="{x:Bind}" CornerRadius="15"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button x:Name="AddMusicButton" Content="+" CornerRadius="15">
+                    <Button.Flyout>
+                        <Flyout>
+                            <ListView x:Name="AvailableMusicList" SelectionMode="Single"
+                      SelectionChanged="AvailableMusicList_SelectionChanged" ItemsSource="{x:Bind MUSIC_GENRE_TRANSLATION}"/>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
 
                 <TextBlock Text="Über mich:" FontWeight="Bold" Margin="0,10,0,0"/>
-                <TextBlock Text="Hi, ich bin Markus! :) Ich liebe Programmieren, Linux und Sport." TextWrapping="Wrap"/>
+                <TextBlock x:Name="aboutTextBlock" Text="Hi, ich bin Markus! :) Ich liebe Programmieren, Linux und Sport." TextWrapping="Wrap"/>
 
-                <ToggleSwitch Header="Hat Haustiere" IsOn="False"/>
-                <ToggleSwitch Header="Raucher" IsOn="False"/>
-                <Slider Header="Humor" Minimum="0" Maximum="100" Value="70"/>
-                <Slider Header="Sportlichkeit" Minimum="0" Maximum="100" Value="60"/>
+                <ToggleSwitch x:Name="petSwitch" Header="Hat Haustiere" IsOn="False" OnContent="Ja" OffContent="Nein"/>
+                <ToggleSwitch x:Name="smokingSwitch" Header="Raucher" IsOn="False" OnContent="Ja" OffContent="Nein"/>
+                <Slider x:Name="humorSlider" Header="Humor" Minimum="0" Maximum="100" Value="70"/>
+                <Slider x:Name="sportySlider" Header="Sportlichkeit" Minimum="0" Maximum="100" Value="60"/>
 
-                <TextBlock Text="Suchpräferenzen" FontWeight="Bold" Margin="0,10,0,0"/>
-                <Slider Header="Alter: 18-25" Minimum="18" Maximum="60" Value="25"/>
-                <Slider Header="Entfernung bis 30 km" Minimum="1" Maximum="100" Value="30"/>
+                <TextBlock Text="suchpräferenzen" FontWeight="Bold" Margin="0,10,0,0"/>
+                <!--<Slider x:Name="ageSlider" Header="Alter: 18-25" Minimum="18" Maximum="60" Value="25"/>-->
+                <!--<Slider x:Name="distanceToleranceSlider" Header="Entfernung bis 30 km" Minimum="1" Maximum="100" Value="30"/>-->
 
-                <Slider Header="Rauchen stört mich (0 bis 100 %)" Minimum="0" Maximum="100" Value="50"/>
-                <Slider Header="Haustiere stören mich (0 bis 100 %)" Minimum="0" Maximum="100" Value="50"/>
+                <Slider x:Name="smokingAnnoyanceSlider" Header="Rauchen stört mich (0 bis 100 %)" Minimum="0" Maximum="100" Value="50"/>
+                <Slider x:Name="petAnnoyanceSlider" Header="Haustiere stören mich (0 bis 100 %)" Minimum="0" Maximum="100" Value="50"/>
 
-                <ToggleSwitch x:Name="SportEgalSchalter" Header="Sportlichkeit des Partners ist mir egal" IsOn="False"/>
-                <Slider x:Name="SportWunschSlider" Header="Wunsch: Wie sportlich soll der Partner sein?" Minimum="0" Maximum="100" Value="50"/>
-                <Button Content="Profil bearbeiten" HorizontalAlignment="Stretch" Margin="0,10,0,0"/>
+                <ToggleSwitch x:Name="sportyNoMattersSwitch" Header="Sportlichkeit des Partners ist mir egal" IsOn="False" OnContent="Ja" OffContent="Nein"/>
+                <Slider x:Name="sportyWishSlider" Header="Wunsch: Wie sportlich soll der Partner sein?" Minimum="0" Maximum="100" Value="50"/>
+                <Button Content="Profil speichern" HorizontalAlignment="Stretch" Margin="0,10,0,0" Click="SaveProfileButtonCLick"/>
 
             </StackPanel>
         </ScrollViewer>
