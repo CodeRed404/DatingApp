@@ -54,7 +54,7 @@
                 </Border>
 
                 <StackPanel Spacing="10" Margin="0,10,0,20">
-                    <Button x:Name="LogoutButton" Content="Ausloggen" HorizontalAlignment="Stretch"/>
+                    <Button x:Name="LogoutButton" Content="Ausloggen" HorizontalAlignment="Stretch" Click="LogoutButton_Click"/>
                     <Button x:Name="DeleteProfileButton" Content="Profil löschen" HorizontalAlignment="Stretch" Background="Red" Foreground="White"/>
                 </StackPanel>
 

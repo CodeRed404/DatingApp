@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DatingApp.Models;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
@@ -45,6 +46,20 @@ namespace DatingApp.ViewModels.Interfaces
         public static void SaveChangesButtonClick(Settings newSettings)
         {
 
+        }
+
+
+        public static void DeleteProfile()
+        {
+            if (Models.Manager.m_user != null)
+                Services.Sqlite.DeleteProfile(Models.Manager.m_user.m_username);
+
+            Manager.Logout();
+        }
+
+        public static void Logout()
+        {
+            Manager.Logout();
         }
     }
 }
