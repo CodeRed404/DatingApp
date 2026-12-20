@@ -34,6 +34,23 @@ namespace DatingApp.ViewModels.Interfaces
         public static void Init()
         {
             Debug.WriteLine("DatesFragment");
+
+            Models.Profiles.Profile p1 = Models.Manager.m_likedProfiles[0];
+            Models.Profiles.Profile p2 = Models.Manager.m_likedProfiles[1];
+            Models.Profiles.Profile p3 = Models.Manager.m_likedProfiles[2];
+
+            if (p1 != null)
+            {
+                SetMatch1(p1.m_username);
+            }
+            if (p2 != null)
+            {
+                SetMatch2(p2.m_username);
+            }
+            if (p3 != null)
+            {
+                SetMatch3(p3.m_username);
+            }
         }
 
         public static void SetMatch1(string? nameAgeText)

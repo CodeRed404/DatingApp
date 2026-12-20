@@ -24,11 +24,12 @@ namespace DatingApp.Models.Auth
         #endregion
 
         #region FUNCTIONS
-
+        /*
         internal void Sync(string username)
         {
             // Get Password from database
         }
+        */
         #endregion
 
         #region STATIC
