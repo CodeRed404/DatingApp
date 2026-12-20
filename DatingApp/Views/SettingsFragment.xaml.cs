@@ -42,5 +42,72 @@ namespace DatingApp.Views
             };
             Interface.SaveChangesButtonClick(set);
         }
+
+        private async void ButtonChangePasswordClick(object sender, RoutedEventArgs e)
+        {
+            var oldBox = new PasswordBox { Header = "Altes Passwort" };
+            var newBox = new PasswordBox { Header = "Neues Passwort" };
+            var repeatBox = new PasswordBox { Header = "Neues Passwort wiederholen" };
+            var errorText = new TextBlock
+            {
+                Foreground = new SolidColorBrush(Microsoft.UI.Colors.Red),
+                Visibility = Visibility.Collapsed
+            };
+
+            var panel = new StackPanel { Spacing = 12, MinWidth = 320 };
+            panel.Children.Add(oldBox);
+            panel.Children.Add(newBox);
+            panel.Children.Add(repeatBox);
+            panel.Children.Add(errorText);
+
+            var dialog = new ContentDialog
+            {
+                XamlRoot = ((FrameworkElement)sender).XamlRoot,
+                Title = "Passwort ändern",
+                PrimaryButtonText = "Speichern",
+                CloseButtonText = "Abbrechen",
+                DefaultButton = ContentDialogButton.Primary,
+                Content = panel
+            };
+
+            dialog.PrimaryButtonClick += (s, args) =>
+            {
+                if (newBox.Password != repeatBox.Password)
+                {
+                    errorText.Text = "Die neuen Passwörter stimmen nicht überein.";
+                    errorText.Visibility = Visibility.Visible;
+                    args.Cancel = true;
+                }
+            };
+
+            var result = await dialog.ShowAsync();
+            if (result == ContentDialogResult.Primary)
+            {
+                // Code der anderen: oldBox.Password, newBox.Password
+            }
+        }
+
+        private async void ButtonDeleteAccountClick(object sender, RoutedEventArgs e)
+        {
+            var dialog = new ContentDialog
+            {
+                XamlRoot = ((FrameworkElement)sender).XamlRoot,
+                Title = "Konto löschen",
+                Content = new TextBlock
+                {
+                    Text = "Willst du dein Konto wirklich löschen? Das kann nicht rückgängig gemacht werden.",
+                    TextWrapping = TextWrapping.Wrap
+                },
+                PrimaryButtonText = "Endgültig löschen",
+                CloseButtonText = "Abbrechen",
+                DefaultButton = ContentDialogButton.Close
+            };
+
+            var result = await dialog.ShowAsync();
+            if (result == ContentDialogResult.Primary)
+            {
+                // Code der anderen: Konto löschen
+            }
+        }
     }
 }
