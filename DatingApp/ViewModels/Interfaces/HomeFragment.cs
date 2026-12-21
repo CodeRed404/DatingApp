@@ -54,7 +54,7 @@ namespace DatingApp.ViewModels.Interfaces
         // Hearth button in the middle
         public static void ButtonDateClick()
         {
-            Models.Manager.NextSuggestionProfile();
+            Models.Manager.LikeCurrentSuggestionProfil();
             UpdatePartner();
         }
 
